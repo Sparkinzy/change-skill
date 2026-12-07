@@ -1,0 +1,50 @@
+# my-work-skills
+
+我自己的个人工作 skill 仓库：小颗粒、可组合、不接管流程，可持续迭代。
+
+## 四大参照系（迭代时对照）
+
+| 参照 | 借鉴什么 | 跟踪地址 |
+|---|---|---|
+| **Superpowers**（obra/superpowers） | 流程方法论：规格先行、分块确认、TDD、子代理开发 | https://github.com/obra/superpowers |
+| **gstack**（garrytan/gstack） | 质量体系：评审面板、危险命令守卫、PR 自带证据、**eval 淘汰机制** | https://github.com/garrytan/gstack |
+| **土豆姐心法**（Lauren Tan, @poteto） | 协作原则：先复述再动手、给背景而非指令、经验沉淀 | 提示词笔记（本地留存） |
+| **Matt Pocock**（mattpocock/skills） | 设计约束：小而可改、可组合、grill 质询、共享语言表、ADR | https://github.com/mattpocock/skills |
+
+详细对照与评估清单见 `docs/upstream.md`。
+
+## 目录结构
+
+```
+my-work-skills/
+├── AGENTS.md              # agent 进入本仓库的工作规则（先复述再动手）
+├── context/               # 交接卡（每个长期工作流一张）
+│   └── _template.md
+├── skills/                # skill 本体，一目录一个
+│   ├── skill-author/
+│   └── skill-audit/
+├── templates/             # 写作模板
+│   ├── skill-template.md  # 新 skill 模板
+│   ├── glossary-template.md # 共享语言表模板
+│   └── adr-template.md    # 决策记录模板
+├── adr/                   # 本仓库的架构/设计决策记录
+├── evals/                 # 每个 skill 的测试任务与 A/B 结果
+│   ├── README.md
+│   └── fixtures/
+└── docs/
+    ├── upstream.md        # 四参照系跟踪 + 季度评估清单
+    └── iteration-log.md   # 迭代日志（每次改动记一条）
+```
+
+## 工作规则（摘要）
+
+1. **先复述，再动手**：agent 先用自己的话复述任务目标，确认后再执行；
+2. **新 skill 走模板**：用 `templates/skill-template.md`，写清输入、步骤、交付格式、不确定处；
+3. **改动必记录**：任何 skill/规则变更在 `docs/iteration-log.md` 记一行；
+4. **淘汰机制**：eval 连续两次跑输裸模的 skill，30 天观察期后删除；
+5. **季度评估**：按 `docs/upstream.md` 的清单过一遍四个上游。
+
+## 当前状态
+
+- 阶段：P1 地基（见《自建工作Skill体系项目方案》）
+- 已有 skill：`skill-author`、`skill-audit`（2/15）
