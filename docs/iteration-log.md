@@ -13,3 +13,4 @@
 | 2026-12-07 | 技能 | L1 改名（见名知意，动词链）：restate→understand、refine→define、brainstorm→specify、tdd→build；catch-up/plan 不变；每个文件加"上一步/下一步"，README 加流程链 | 用户要求 |
 | 2026-12-07 | 技能 | L1 再改名（名字=产出物）：understand→goal、define→brief、specify→spec、plan→steps、build→code；文件头加"产出物"一行 | 用户要求 |
 | 2026-12-07 | 技能 | brief→task（任务单）、spec→rules（细则），全链定为 goal→task→rules→steps→code | 用户要求 |
+| 2026-12-07 | 技能 | P3 新增 L2 三技能：review（评审，四帽子轮看）、danger-guard（危险命令守卫，全程常开）、ship（交付，自带证据）；流程链延长为 goal→…→code→review→ship | 方案 P3 阶段 |
