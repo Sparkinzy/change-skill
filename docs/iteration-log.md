@@ -8,3 +8,4 @@
 | 2026-12-07 | 参照系 | 新增第五参照 alibaba/skill-up 为"进化引擎"：evals 改用声明式格式，skill-audit 接入其 A/B 与 skill-upper 闭环 | alibaba/skill-up（Apache-2.0） |
 | 2026-12-07 | 规则 | 写入用户三条铁律：第一性原理、少防御代码、caveman 精简回复（AGENTS.md §0） | 用户要求 |
 | 2026-12-07 | 技能 | P2 完成：新增 restate / refine / brainstorm / plan / catch-up / tdd 六个 L1 技能 | 方案 P2 |
+| 2026-12-07 | 规则 | 铁律加第 4 条：说大白话，不用生僻词（AGENTS.md §0） | 用户要求 |

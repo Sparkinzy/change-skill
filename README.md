@@ -39,7 +39,7 @@ my-work-skills/
 
 ## 工作规则（摘要）
 
-0. **用户铁律**：第一性原理；少防御代码；回复精简 caveman 风格（详见 AGENTS.md）；
+0. **用户铁律**：第一性原理；少防御代码；回复精简 caveman 风格；说大白话不用生僻词（详见 AGENTS.md）；
 1. **先复述，再动手**：agent 先用自己的话复述任务目标，确认后再执行；
 2. **新 skill 走模板**：用 `templates/skill-template.md`，写清输入、步骤、交付格式、不确定处；
 3. **改动必记录**：任何 skill/规则变更在 `docs/iteration-log.md` 记一行；
