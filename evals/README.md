@@ -35,5 +35,27 @@ CLI 装在仓库外：`../skill-up-bin/skill-up.exe`（v0.16.0，GitHub Releases
 
 - [x] 装 skill-up CLI（v0.16.0，Windows exe 在 ../skill-up-bin/）
 - [x] 首个 eval 套件：`skills/goal/evals/`（messy-cleanup case，agent_judge，benchmark A/B）
-- [ ] 跑通第一轮 A/B（卡在 Claude Code 未登录，需用户 `claude` → /login）
+- [x] 跑通第一轮 A/B（2026-12-07，结果见下）
 - [ ] 接入 CI（等仓库推到远端后，用官方 GitHub Action）
+
+## 第一轮 A/B 结果（2026-12-07，goal / messy-cleanup）
+
+**结论：装技能组 100% 通过，裸模组 0%。goal 技能跑赢裸模，保留。**
+
+| 轮次 | 装技能 | 裸模 | 说明 |
+|---|---|---|---|
+| 1–4 | error | error | Claude Code 报未登录。修法：ANTHROPIC_* 变量写进 `skills/goal/.env`（skill-up 自己读 .env，不继承 shell 环境） |
+| 5–6 | 0% | 0% | case 有 bug：prompt 写"不用问我"却要求"先问问题"；且 SKILL.md 没 frontmatter，技能装不进模型上下文 |
+| 7 | **100%** | 0% | 修 case + 全部技能补 frontmatter + description 写清触发条件后，装技能组先复述目标、只问一个最关键问题、没动手删；裸模组直接删完汇报 |
+
+踩过的坑（下次直接绕开）：
+1. skill-up 调 claude 不认 shell 环境变量，认 `skills/goal/.env`（已进 .gitignore）；
+2. SKILL.md 必须有 frontmatter（name + description），否则 Claude Code 不认这是技能；
+3. description 要写清"什么时候必须用"（如"删除、清理文件的活儿动手前必须用"），模型才会主动调；
+4. case 的 prompt 不能和 judge 标准互相矛盾；
+5. `unrecognized_model deepseek-flash[1m]` 只是警告，不影响跑；
+6. 运行产物在 `skills/goal-workspace/iteration-N/`，已 gitignore。
+
+按规则 4，正式结论要 2 次运行。下次重跑确认后可标记 goal 第一轮 A/B 完结。
+
+- [ ] 给其余技能补 eval 套件（task / code / review 优先）
