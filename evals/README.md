@@ -1,5 +1,7 @@
 # evals：验证体系（用 skill-up 自动化）
 
+> 每个技能的评测状态看 `ledger.md`（淘汰台账），skill-audit 每次运行都更新它。
+
 > 借鉴 gstack 的公开对战机制 + alibaba/skill-up 的声明式评测：跑不赢裸模的 skill 直接删。
 
 ## 目录约定

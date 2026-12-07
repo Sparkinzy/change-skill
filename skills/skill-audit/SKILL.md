@@ -9,6 +9,10 @@ description: 定期体检 skills/ 目录，淘汰没用的技能。
 - **输入**：`skills/` 全目录 + `evals/` 历史记录
 - **交付格式**：`evals/YYYY-MM-audit.md` 报告 + 处置建议清单
 
+## 台账（强制）
+
+audit 开始前先读 `evals/ledger.md`，结束后把每个技能的最新结果写回去。台账是淘汰判定的唯一依据，报告里只放结论和理由。
+
 ## 第一步：复述对齐（强制）
 
 复述本次 audit 的范围（哪些 skill、用什么 fixture、对比基线），等我确认。
