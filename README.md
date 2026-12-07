@@ -1,6 +1,7 @@
-# my-work-skills
+# change（嫦娥）
 
 我自己的个人工作 skill 仓库：小颗粒、可组合、不接管流程，可持续迭代。
+仓库地址：https://github.com/Sparkinzy/change-skill
 
 ## 四大参照系（迭代时对照）
 
@@ -17,7 +18,7 @@
 ## 目录结构
 
 ```
-my-work-skills/
+change/
 ├── AGENTS.md              # agent 进入本仓库的工作规则（先复述再动手）
 ├── context/               # 交接卡（每个长期工作流一张）
 │   └── _template.md
