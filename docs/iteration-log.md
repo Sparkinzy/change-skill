@@ -12,3 +12,4 @@
 | 2026-12-07 | 技能 | 重跑 P2：六个 L1 技能全部用大白话重写（原词如"签认/收敛/内嵌"换成口语） | 铁律④ |
 | 2026-12-07 | 技能 | L1 改名（见名知意，动词链）：restate→understand、refine→define、brainstorm→specify、tdd→build；catch-up/plan 不变；每个文件加"上一步/下一步"，README 加流程链 | 用户要求 |
 | 2026-12-07 | 技能 | L1 再改名（名字=产出物）：understand→goal、define→brief、specify→spec、plan→steps、build→code；文件头加"产出物"一行 | 用户要求 |
+| 2026-12-07 | 技能 | brief→task（任务单）、spec→rules（细则），全链定为 goal→task→rules→steps→code | 用户要求 |

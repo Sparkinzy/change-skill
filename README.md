@@ -40,12 +40,12 @@ my-work-skills/
 ## 干活流程（按顺序）
 
 ```
-goal → brief → spec → steps → code
-（确认目标）（写任务书）（写规格）（拆步骤）（边测边写）
+goal → task → rules → steps → code
+（确认目标）（任务单）（写细则）（拆步骤）（边测边写）
 ```
 
 - 名字 = 产出物：每个技能交出一个东西；
-- 想法清楚可以跳 `spec`；活儿太小可以跳前四步直接 `code`；
+- 想法清楚可以跳 `rules`；活儿太小可以跳前四步直接 `code`；
 - `catch-up` 随时用，不在链上；
 - 每个技能文件里也写了"产出物"和"上一步/下一步"，忘顺序就看文件头。
 
@@ -61,4 +61,4 @@ goal → brief → spec → steps → code
 ## 当前状态
 
 - 阶段：P2 流程线完成（见《自建工作Skill体系项目方案》）
-- 已有 skill：`skill-author`、`skill-audit`、`goal`、`brief`、`spec`、`steps`、`catch-up`、`code`（8/15）
+- 已有 skill：`skill-author`、`skill-audit`、`goal`、`task`、`rules`、`steps`、`catch-up`、`code`（8/15）
