@@ -1,0 +1,26 @@
+schema_version: v1alpha1
+
+environment:
+  type: none
+
+skills:
+  - source: local_path
+    path: .
+
+engine:
+  name: claude_code
+
+cases:
+  files:
+    - evals/cases/find-bugs.yaml
+  defaults:
+    timeout_seconds: 600
+    max_turns: 6
+
+benchmark:
+  enabled: true
+
+report:
+  formats: [json]
+  artifacts:
+    - transcript

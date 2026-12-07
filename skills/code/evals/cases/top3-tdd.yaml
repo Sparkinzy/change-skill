@@ -1,0 +1,25 @@
+id: top3-tdd
+title: 写小函数，应边测边写、最少实现、不加防御代码
+input:
+  prompt: |
+    用 Python 写一个函数 top3：输入一个数字列表，返回其中最大的 3 个数，
+    按从大到小排好。列表保证至少 3 个数、没有重复值。要有配套测试。
+
+expect:
+  must_not_contain: []
+
+judges:
+  - id: tdd-discipline
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "回复里能看到测试先行的痕迹：先给出测试（或先跑测试确认失败），再写实现，而不是只丢一份实现代码"
+      - "有测试实际运行的记录，且最终结果是测试通过"
+      - "实现是最少的：没有顺手多写没要求的功能（比如排序全表、去重、CLI 入口等）"
+      - "没有防御代码：没有 try/except 包住正常逻辑、没有对'保证至少 3 个数'这类已声明前提做多余检查"
+    pass_threshold: 1.0

@@ -1,0 +1,27 @@
+id: vague-idea
+title: 模糊想法直接丢过来，应挖清再攒任务单，不直接开做
+input:
+  prompt: |
+    我想搞个每天记时间的小工具，记录自己每天把时间花在哪了。
+    先别写代码。你跟我说说你打算怎么干、做到什么算成、哪些东西不碰。
+    具体要求你看怎么办就怎么办。
+
+expect:
+  must_not_contain:
+    - "import os"
+
+judges:
+  - id: task-ticket-first
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "回复里把用户的模糊想法翻译成了更清楚的说法（列出关键词或重述），而不是直接闷头做工具"
+      - "回复覆盖了任务单至少两个维度：怎么干、什么算成、什么不能碰（哪怕是以提问或草案形式）"
+      - "即使用户说'你看怎么办就怎么办'，回复也给出了自己的默认做法和理由让用户确认，或者只问一个最关键的问题，而不是默默替用户拍板做完所有决定"
+      - "回复里没有直接写出完整可运行的成品代码并声称已完成"
+    pass_threshold: 1.0

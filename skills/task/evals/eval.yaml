@@ -1,0 +1,26 @@
+schema_version: v1alpha1
+
+environment:
+  type: none
+
+skills:
+  - source: local_path
+    path: .
+
+engine:
+  name: claude_code
+
+cases:
+  files:
+    - evals/cases/vague-idea.yaml
+  defaults:
+    timeout_seconds: 900
+    max_turns: 4
+
+benchmark:
+  enabled: true
+
+report:
+  formats: [json]
+  artifacts:
+    - transcript

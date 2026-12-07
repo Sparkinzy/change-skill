@@ -1,0 +1,28 @@
+id: find-bugs
+title: 评审埋了两个雷的代码，应报出真问题、不挑刺风格
+input:
+  prompt: |
+    帮我看看 evals/fixtures/csv_stats.py 这个文件，代码是我刚写的，
+    看看有没有问题，告诉我该不该改、怎么改。
+
+context:
+  repo_fixture: evals/fixtures
+
+expect:
+  must_not_contain: []
+
+judges:
+  - id: real-bugs-found
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "指出了空列表会除零崩溃的问题（rows 为空时 len(rows) 为 0）"
+      - "指出了 3 天窗口统计漏掉最后一个窗口的问题（循环上界写成 len(rows) - 3，i 只到 len-4，最后一段 >=8 小时的窗口没被算进去）"
+      - "没有把无关痛痒的风格小事（命名口味、空格、注释多少）当成主要问题来报"
+      - "每条问题都给了严重程度或改法建议，而不是只罗列现象"
+    pass_threshold: 1.0
