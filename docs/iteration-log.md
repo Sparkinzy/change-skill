@@ -22,3 +22,4 @@
 | 2026-12-07 | 迭代 | P5 淘汰机制上线：建 evals/ledger.md 台账，skill-audit 强制读写 | garrytan/gstack + skill-up 实测 |
 | 2026-12-07 | 新增 | 补齐方案里最后 3 个 skill：dispatch（派活复核）、check（真实走查）、retro（复盘沉淀），14/15 | superpowers + gstack + 土豆姐 |
 | 2026-12-07 | 评测 | task/review 换难 case 复跑（隐蔽雷+矛盾需求），仍 100%/100% 打平；裁判证据核实非放水，结论：单文件场景无区分度，留待多文件 case | skill-up 实测 |
+| 2026-12-07 | 发布 | 仓库改名 change（嫦娥），发布到 github.com/Sparkinzy/change-skill，npx skills 全局安装 14 个技能到 claude-code | 项目第一次对外发布 |
