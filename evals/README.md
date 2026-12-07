@@ -4,16 +4,22 @@
 
 ## 目录约定
 
+按 skill-up 的要求，eval 放在**各 skill 自己的目录**里（工具会自动装上同级 SKILL.md）：
+
 ```
+skills/<skill-name>/
+├── SKILL.md
+└── evals/
+    ├── eval.yaml        # skill-up 声明式配置（环境/引擎/模型）
+    ├── cases/           # 测试用例（一个 case 一个 yaml，文件名 = case id）
+    └── fixtures/        # 测试资源（假仓库、判分脚本）
+
 evals/
 ├── README.md            # 本文件
-├── <skill-name>/
-│   ├── eval.yaml        # skill-up 声明式配置（环境/引擎/模型）
-│   └── cases/           # 测试用例（cases/*.yaml，兼容 Anthropic evals.json）
 └── YYYY-MM-audit.md     # 月度/季度 audit 报告（由 skill-audit 生成）
 ```
 
-P1–P3 阶段 fixture 可先以 `task.md` + `baseline.md` 简易形式存放，P4 安装 skill-up 后统一转成 eval.yaml。
+CLI 装在仓库外：`../skill-up-bin/skill-up.exe`（v0.16.0，GitHub Releases 的 Windows 版）。
 
 ## A/B 规则
 
@@ -27,4 +33,7 @@ P1–P3 阶段 fixture 可先以 `task.md` + `baseline.md` 简易形式存放，
 
 ## 待办
 
-- [ ] P4 阶段（第 5 周）：安装 skill-up CLI，转换 fixture 为 eval.yaml，跑首轮 A/B 并接入 CI
+- [x] 装 skill-up CLI（v0.16.0，Windows exe 在 ../skill-up-bin/）
+- [x] 首个 eval 套件：`skills/goal/evals/`（messy-cleanup case，agent_judge，benchmark A/B）
+- [ ] 跑通第一轮 A/B（卡在 Claude Code 未登录，需用户 `claude` → /login）
+- [ ] 接入 CI（等仓库推到远端后，用官方 GitHub Action）

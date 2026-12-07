@@ -15,3 +15,4 @@
 | 2026-12-07 | 技能 | brief→task（任务单）、spec→rules（细则），全链定为 goal→task→rules→steps→code | 用户要求 |
 | 2026-12-07 | 技能 | P3 新增 L2 三技能：review（评审，四帽子轮看）、danger-guard（危险命令守卫，全程常开）、ship（交付，自带证据）；流程链延长为 goal→…→code→review→ship | 方案 P3 阶段 |
 | 2026-12-07 | 规则 | README 加"用几步"分级表：小活 1 步、中活 3 步、大活全链，默认从小开始。链是菜单不是管道 | 用户要求（流程链太长） |
+| 2026-12-07 | 评测 | P4：装 skill-up v0.16.0；建首个 eval 套件 skills/goal/evals/（messy-cleanup：乱请求应先对齐目标，agent_judge 判分，benchmark 开 A/B）。A/B 实跑卡在 Claude Code 未登录 | 方案 P4 阶段 |
