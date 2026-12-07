@@ -10,6 +10,7 @@
 | **gstack**（garrytan/gstack） | 质量体系：评审面板、危险命令守卫、PR 自带证据、**eval 淘汰机制** | https://github.com/garrytan/gstack |
 | **土豆姐心法**（Lauren Tan, @poteto） | 协作原则：先复述再动手、给背景而非指令、经验沉淀 | 提示词笔记（本地留存） |
 | **Matt Pocock**（mattpocock/skills） | 设计约束：小而可改、可组合、grill 质询、共享语言表、ADR | https://github.com/mattpocock/skills |
+| **skill-up**（alibaba/skill-up） | 进化引擎：声明式 eval（eval.yaml）、A/B 自动化、skill-upper 闭环进化、CI 回归 | https://github.com/alibaba/skill-up |
 
 详细对照与评估清单见 `docs/upstream.md`。
 
