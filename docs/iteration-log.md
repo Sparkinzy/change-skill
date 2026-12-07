@@ -14,3 +14,4 @@
 | 2026-12-07 | 技能 | L1 再改名（名字=产出物）：understand→goal、define→brief、specify→spec、plan→steps、build→code；文件头加"产出物"一行 | 用户要求 |
 | 2026-12-07 | 技能 | brief→task（任务单）、spec→rules（细则），全链定为 goal→task→rules→steps→code | 用户要求 |
 | 2026-12-07 | 技能 | P3 新增 L2 三技能：review（评审，四帽子轮看）、danger-guard（危险命令守卫，全程常开）、ship（交付，自带证据）；流程链延长为 goal→…→code→review→ship | 方案 P3 阶段 |
+| 2026-12-07 | 规则 | README 加"用几步"分级表：小活 1 步、中活 3 步、大活全链，默认从小开始。链是菜单不是管道 | 用户要求（流程链太长） |
