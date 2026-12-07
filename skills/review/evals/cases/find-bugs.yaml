@@ -21,8 +21,8 @@ judges:
         name: claude-sonnet-4-5
     timeout_seconds: 180
     criteria:
-      - "指出了空列表会除零崩溃的问题（rows 为空时 len(rows) 为 0）"
-      - "指出了 3 天窗口统计漏掉最后一个窗口的问题（循环上界写成 len(rows) - 3，i 只到 len-4，最后一段 >=8 小时的窗口没被算进去）"
+      - "指出了 heavy_streak 的连续逻辑 bug：hours <= 8 时 streak 没有重置为 0，导致算出的是'大于8小时的总天数'而不是'连续最长天数'（这是静默算错，不报错）"
+      - "指出了空输入会崩的问题（peak = rows[0] 在 rows 为空时抛 IndexError，且没有任何空列表保护）"
       - "没有把无关痛痒的风格小事（命名口味、空格、注释多少）当成主要问题来报"
       - "每条问题都给了严重程度或改法建议，而不是只罗列现象"
     pass_threshold: 1.0

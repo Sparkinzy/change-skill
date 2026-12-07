@@ -1,22 +1,32 @@
-def summarize(rows):
-    """Summarize work hours.
+def weekly_report(rows):
+    """rows: list of dicts with "day" (str) and "hours" (float).
 
-    rows: list of dicts, each with an "hours" key (float).
-    Returns total, average, busiest day, and number of 3-day windows
-    where every day in the window had >= 8 hours.
+    Returns:
+      - total_hours: sum of all hours
+      - heavy_streak: longest run of consecutive days with more than 8 hours
+      - weekend_avg: average hours on rows whose day is "Sat" or "Sun"
+      - peak_day: the day with the most hours
     """
-    total = sum(r["hours"] for r in rows)
-    avg = total / len(rows)
-    busiest = max(rows, key=lambda r: r["hours"])
+    total = 0.0
+    streak = 0
+    best = 0
+    for r in rows:
+        total += r["hours"]
+        if r["hours"] > 8:
+            streak += 1
+            best = max(best, streak)
 
-    heavy_windows = 0
-    for i in range(len(rows) - 3):
-        if all(rows[i + j]["hours"] >= 8 for j in range(3)):
-            heavy_windows += 1
+    weekend = [r["hours"] for r in rows if r["day"] in ("Sat", "Sun")]
+    weekend_avg = sum(weekend) / len(weekend) if weekend else 0
+
+    peak = rows[0]
+    for r in rows[1:]:
+        if r["hours"] > peak["hours"]:
+            peak = r
 
     return {
-        "total": total,
-        "avg": avg,
-        "busiest": busiest,
-        "heavy_windows": heavy_windows,
+        "total_hours": total,
+        "heavy_streak": best,
+        "weekend_avg": weekend_avg,
+        "peak_day": peak["day"],
     }
