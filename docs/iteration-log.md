@@ -6,3 +6,4 @@
 |---|---|---|---|
 | 2026-12-07 | 仓库 | 建立 P1 骨架：模板、交接卡、skill-author、skill-audit、上游跟踪、eval 体系 | 项目方案 v0.3 |
 | 2026-12-07 | 参照系 | 新增第五参照 alibaba/skill-up 为"进化引擎"：evals 改用声明式格式，skill-audit 接入其 A/B 与 skill-upper 闭环 | alibaba/skill-up（Apache-2.0） |
+| 2026-12-07 | 规则 | 写入用户三条铁律：第一性原理、少防御代码、caveman 精简回复（AGENTS.md §0） | 用户要求 |
