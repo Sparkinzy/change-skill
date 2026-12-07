@@ -48,5 +48,5 @@ my-work-skills/
 
 ## 当前状态
 
-- 阶段：P1 地基（见《自建工作Skill体系项目方案》）
-- 已有 skill：`skill-author`、`skill-audit`（2/15）
+- 阶段：P2 流程线完成（见《自建工作Skill体系项目方案》）
+- 已有 skill：`skill-author`、`skill-audit`、`restate`、`refine`、`brainstorm`、`plan`、`catch-up`、`tdd`（8/15）
