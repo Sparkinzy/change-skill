@@ -19,3 +19,5 @@
 | 2026-12-07 | 评测 | 第一轮 A/B 跑通：装技能 100% / 裸模 0%，goal 技能跑赢裸模。修复链：.env 凭据文件、全技能补 frontmatter、description 写清触发条件、case prompt 与裁判标准去矛盾。结果与坑记入 evals/README.md | alibaba/skill-up 实测 |
 | 2026-12-07 | 评测 | 第二次 A/B 确认（iteration-8）：装技能 100% / 裸模 0%，与第 7 轮一致。goal 第一轮 A/B 完结：跑赢裸模，保留 | alibaba/skill-up 实测 |
 | 2026-12-07 | 评测 | task/code/review 补 eval 套件并跑首轮 A/B：code 跑赢（100%/0%），task、review 打平（case 偏易待加难）。坑：case 别诱导闷头写码、fixture 的雷必须真是雷 | alibaba/skill-up 实测 |
+| 2026-12-07 | 迭代 | P5 淘汰机制上线：建 evals/ledger.md 台账，skill-audit 强制读写 | garrytan/gstack + skill-up 实测 |
+| 2026-12-07 | 新增 | 补齐方案里最后 3 个 skill：dispatch（派活复核）、check（真实走查）、retro（复盘沉淀），14/15 | superpowers + gstack + 土豆姐 |

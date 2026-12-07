@@ -46,7 +46,8 @@ goal → task → rules → steps → code → review → ship
 
 - 名字 = 产出物：每个技能交出一个东西；
 - 想法清楚可以跳 `rules`；活儿太小可以跳前几步直接 `code`；
-- `catch-up`、`danger-guard` 不在链上：前者随时用，后者全程常开；
+- `dispatch`（拆活派给子代理＋复核，steps 后插）、`check`（真实环境走查，review 后插）是链上可选步；
+- `catch-up`、`danger-guard`、`retro` 不在链上：前者随时用，中者全程常开，后者交付后复盘用；
 - 每个技能文件里也写了"产出物"和"上一步/下一步"，忘顺序就看文件头。
 
 ### 用几步？（默认从小开始，不够再升级）
@@ -70,5 +71,5 @@ goal → task → rules → steps → code → review → ship
 
 ## 当前状态
 
-- 阶段：P2 流程线完成（见《自建工作Skill体系项目方案》）
-- 已有 skill：`skill-author`、`skill-audit`、`goal`、`task`、`rules`、`steps`、`code`、`review`、`ship`、`catch-up`、`danger-guard`（11/15）
+- 阶段：P5 淘汰机制上线，技能补齐（见《自建工作Skill体系项目方案》）
+- 已有 skill：`skill-author`、`skill-audit`、`goal`、`task`、`rules`、`steps`、`code`、`review`、`ship`、`catch-up`、`danger-guard`、`dispatch`、`check`、`retro`（14/15）
