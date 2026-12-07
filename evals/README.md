@@ -56,6 +56,6 @@ CLI 装在仓库外：`../skill-up-bin/skill-up.exe`（v0.16.0，GitHub Releases
 5. `unrecognized_model deepseek-flash[1m]` 只是警告，不影响跑；
 6. 运行产物在 `skills/goal-workspace/iteration-N/`，已 gitignore。
 
-按规则 4，正式结论要 2 次运行。下次重跑确认后可标记 goal 第一轮 A/B 完结。
+第二次运行（iteration-8，2026-12-07）：装技能 **100%** / 裸模 0%，与第 7 轮一致。**goal 第一轮 A/B 完结，正式结论：goal 技能跑赢裸模，保留。**
 
 - [ ] 给其余技能补 eval 套件（task / code / review 优先）

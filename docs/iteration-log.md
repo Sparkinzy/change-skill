@@ -17,3 +17,4 @@
 | 2026-12-07 | 规则 | README 加"用几步"分级表：小活 1 步、中活 3 步、大活全链，默认从小开始。链是菜单不是管道 | 用户要求（流程链太长） |
 | 2026-12-07 | 评测 | P4：装 skill-up v0.16.0；建首个 eval 套件 skills/goal/evals/（messy-cleanup：乱请求应先对齐目标，agent_judge 判分，benchmark 开 A/B）。A/B 实跑卡在 Claude Code 未登录 | 方案 P4 阶段 |
 | 2026-12-07 | 评测 | 第一轮 A/B 跑通：装技能 100% / 裸模 0%，goal 技能跑赢裸模。修复链：.env 凭据文件、全技能补 frontmatter、description 写清触发条件、case prompt 与裁判标准去矛盾。结果与坑记入 evals/README.md | alibaba/skill-up 实测 |
+| 2026-12-07 | 评测 | 第二次 A/B 确认（iteration-8）：装技能 100% / 裸模 0%，与第 7 轮一致。goal 第一轮 A/B 完结：跑赢裸模，保留 | alibaba/skill-up 实测 |
