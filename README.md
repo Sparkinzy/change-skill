@@ -37,6 +37,17 @@ my-work-skills/
     └── iteration-log.md   # 迭代日志（每次改动记一条）
 ```
 
+## 干活流程（按顺序）
+
+```
+understand → define → specify → plan → build
+（听懂）    （定任务）  （写规格）  （拆步骤）  （边测边写）
+```
+
+- 想法清楚可以跳 `specify`；活儿太小可以跳前四步直接 `build`；
+- `catch-up` 随时用，不在链上；
+- 每个技能文件里也写了"上一步/下一步"，忘顺序就看文件头。
+
 ## 工作规则（摘要）
 
 0. **用户铁律**：第一性原理；少防御代码；回复精简 caveman 风格；说大白话不用生僻词（详见 AGENTS.md）；
@@ -49,4 +60,4 @@ my-work-skills/
 ## 当前状态
 
 - 阶段：P2 流程线完成（见《自建工作Skill体系项目方案》）
-- 已有 skill：`skill-author`、`skill-audit`、`restate`、`refine`、`brainstorm`、`plan`、`catch-up`、`tdd`（8/15）
+- 已有 skill：`skill-author`、`skill-audit`、`understand`、`define`、`specify`、`plan`、`catch-up`、`build`（8/15）

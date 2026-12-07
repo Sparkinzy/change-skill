@@ -10,3 +10,4 @@
 | 2026-12-07 | 技能 | P2 完成：新增 restate / refine / brainstorm / plan / catch-up / tdd 六个 L1 技能 | 方案 P2 |
 | 2026-12-07 | 规则 | 铁律加第 4 条：说大白话，不用生僻词（AGENTS.md §0） | 用户要求 |
 | 2026-12-07 | 技能 | 重跑 P2：六个 L1 技能全部用大白话重写（原词如"签认/收敛/内嵌"换成口语） | 铁律④ |
+| 2026-12-07 | 技能 | L1 改名（见名知意，动词链）：restate→understand、refine→define、brainstorm→specify、tdd→build；catch-up/plan 不变；每个文件加"上一步/下一步"，README 加流程链 | 用户要求 |
