@@ -1,9 +1,9 @@
 ---
-name: catch-up
+name: ch-catch-up
 description: 切换任务时快速接上进度：上次到哪了、现在该干啥。
 ---
 
-# catch-up：换项目前，快速接上
+# ch-catch-up：换项目前，快速接上
 
 **流程位置：不参与五步流程，随时可用**
 

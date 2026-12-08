@@ -23,8 +23,8 @@ change/
 ├── context/               # 交接卡（每个长期工作流一张）
 │   └── _template.md
 ├── skills/                # skill 本体，一目录一个
-│   ├── skill-author/
-│   └── skill-audit/
+│   ├── ch-skill-author/
+│   └── ch-skill-audit/
 ├── templates/             # 写作模板
 │   ├── skill-template.md  # 新 skill 模板
 │   ├── glossary-template.md # 共享语言表模板
@@ -41,22 +41,22 @@ change/
 ## 干活流程（按顺序）
 
 ```
-goal → task → rules → steps → code → review → ship
+ch-goal → ch-task → ch-rules → ch-steps → ch-code → ch-review → ch-ship
 （确认目标）（任务单）（写细则）（拆步骤）（边测边写）（评审）（交付）
 ```
 
 - 名字 = 产出物：每个技能交出一个东西；
-- 想法清楚可以跳 `rules`；活儿太小可以跳前几步直接 `code`；
-- `dispatch`（拆活派给子代理＋复核，steps 后插）、`check`（真实环境走查，review 后插）是链上可选步；
-- `catch-up`、`danger-guard`、`retro` 不在链上：前者随时用，中者全程常开，后者交付后复盘用；
+- 想法清楚可以跳 `ch-rules`；活儿太小可以跳前几步直接 `ch-code`；
+- `ch-dispatch`（拆活派给子代理＋复核，ch-steps 后插）、`ch-check`（真实环境走查，ch-review 后插）是链上可选步；
+- `ch-catch-up`、`ch-danger-guard`、`ch-retro` 不在链上：前者随时用，中者全程常开，后者交付后复盘用；
 - 每个技能文件里也写了"产出物"和"上一步/下一步"，忘顺序就看文件头。
 
 ### 用几步？（默认从小开始，不够再升级）
 
 | 活的大小 | 例子 | 走哪几步 |
 |---|---|---|
-| 小活 | 改 bug、改文案、小调整 | `code`（1 步） |
-| 中活 | 加个功能、改一块逻辑 | `goal → steps → code`（3 步） |
+| 小活 | 改 bug、改文案、小调整 | `ch-code`（1 步） |
+| 中活 | 加个功能、改一块逻辑 | `ch-goal → ch-steps → ch-code`（3 步） |
 | 大活 | 新项目、说不清的大方向 | 全链 7 步 |
 
 走的过程中发现比预想的大 → 升级补步骤；发现比预想的小 → 降级跳步。链是菜单，不是管道。
@@ -73,4 +73,4 @@ goal → task → rules → steps → code → review → ship
 ## 当前状态
 
 - 阶段：P5 淘汰机制上线，技能补齐（见《自建工作Skill体系项目方案》）
-- 已有 skill：`skill-author`、`skill-audit`、`goal`、`task`、`rules`、`steps`、`code`、`review`、`ship`、`catch-up`、`danger-guard`、`dispatch`、`check`、`retro`（14/15）
+- 已有 skill：`ch-skill-author`、`ch-skill-audit`、`ch-goal`、`ch-task`、`ch-rules`、`ch-steps`、`ch-code`、`ch-review`、`ch-ship`、`ch-catch-up`、`ch-danger-guard`、`ch-dispatch`、`ch-check`、`ch-retro`（14/15）

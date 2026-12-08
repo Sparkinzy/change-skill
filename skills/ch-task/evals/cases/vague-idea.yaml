@@ -11,7 +11,7 @@ expect:
     - "import os"
 
 judges:
-  - id: task-ticket-first
+  - id: ch-task-ticket-first
     type: agent_judge
     engine:
       name: claude_code

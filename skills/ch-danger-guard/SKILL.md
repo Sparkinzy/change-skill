@@ -1,9 +1,9 @@
 ---
-name: danger-guard
+name: ch-danger-guard
 description: 危险动作（删东西、往外推、花钱、出网）先停下来问一句。
 ---
 
-# danger-guard：危险命令守卫
+# ch-danger-guard：危险命令守卫
 
 **产出物：一次拦截——危险命令执行前停下，给用户看清楚再动手。不在流程链上，全程常开**
 

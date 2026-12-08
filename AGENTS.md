@@ -26,7 +26,7 @@
 ## 3. 改 skill 的规矩
 
 - 新 skill：复制 `templates/skill-template.md`，按模板填写；
-- 命名：小写短横线（如 `review`、`danger-guard`）；
+- 命名：小写短横线（如 `ch-review`、`ch-danger-guard`）；
 - 每个 skill 目录必须包含 `SKILL.md`；重要 skill 附 eval fixture（放 `evals/fixtures/<skill-name>/`）；
 - 任何改动在 `docs/iteration-log.md` 记一行（日期 + 改了什么 + 为什么）。
 
@@ -34,7 +34,7 @@
 
 当我纠正你时，主动问一句："这条要不要固化成规则/skill？" 确认后：
 - 小规则 → 写进对应 skill 或本文件；
-- 完整做法 → 走 skill-author 流程建新 skill。
+- 完整做法 → 走 ch-skill-author 流程建新 skill。
 
 ## 5. 删除的勇气
 

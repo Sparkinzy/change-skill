@@ -15,8 +15,8 @@
 ## 2. gstack（garrytan/gstack）
 
 - 地址：https://github.com/garrytan/gstack
-- 关注点：**eval 对战报告与淘汰数据**（他们公开 wins/losses）、guard 规则集、review 面板配置
-- 当前借鉴：eval 淘汰机制（`skill-audit`）、danger-guard 规则思路、ship 自带证据（P3 待建）
+- 关注点：**eval 对战报告与淘汰数据**（他们公开 wins/losses）、guard 规则集、ch-review 面板配置
+- 当前借鉴：eval 淘汰机制（`ch-skill-audit`）、ch-danger-guard 规则思路、ch-ship 自带证据（P3 待建）
 
 | 日期 | 上游变化 | 是否引入 | 说明 |
 |---|---|---|---|
@@ -26,7 +26,7 @@
 
 - 来源：提示词心法笔记（26 篇整理稿，本地留存）；留意其新发的 Skills（/reframe、/sharpen 的演进）
 - 关注点：新提示词模式、并行多项目的管理技巧
-- 当前借鉴：`restate`（先复述）、交接卡（context/）、catch-up、纠正→规则机制
+- 当前借鉴：`restate`（先复述）、交接卡（context/）、ch-catch-up、纠正→规则机制
 
 | 日期 | 变化 | 是否引入 | 说明 |
 |---|---|---|---|
@@ -46,7 +46,7 @@
 
 - 地址：https://github.com/alibaba/skill-up （Apache-2.0）
 - 定位：不是方法论参照，而是**评估与进化的执行工具**——`eval.yaml` + `cases/*.yaml` 声明式评测、装/不装 skill 的 A/B 自动对比、skill-upper 对话式闭环（跑评测→诊断失败→修复→重跑）、多引擎与 CI 支持
-- 当前借鉴：evals/ 目录的格式规范、skill-audit 的自动化执行方式
+- 当前借鉴：evals/ 目录的格式规范、ch-skill-audit 的自动化执行方式
 - 引入时机：P4（第 5 周）安装 CLI，把首批 fixture 改写成 eval.yaml
 
 | 日期 | 上游变化 | 是否引入 | 说明 |

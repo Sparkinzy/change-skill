@@ -1,9 +1,9 @@
 ---
-name: skill-author
+name: ch-skill-author
 description: 把确认过的做法写成新技能。
 ---
 
-# skill-author：把验证过的做法固化成 skill
+# ch-skill-author：把验证过的做法固化成 skill
 
 - **触发条件**：当我说"把刚才的做法存成技能/规则"，或你发现某流程被我重复交代了 2 次以上
 - **输入**：一段刚验证过的对话/流程，或我口述的做法
@@ -16,7 +16,7 @@ description: 把确认过的做法写成新技能。
 ## 步骤
 
 1. 复制 `templates/skill-template.md` 到 `skills/<name>/SKILL.md`；
-2. 命名：小写短横线，动词或名词（review、danger-guard、catch-up）；
+2. 命名：小写短横线，动词或名词（ch-review、ch-danger-guard、ch-catch-up）；
 3. 填写模板，原则：
    - 写"背景 + 判断规则"，不写控制性指令清单；
    - 触发条件写清与现有 skill 的边界（避免抢触发）；
@@ -29,7 +29,7 @@ description: 把确认过的做法写成新技能。
 
 - 做法只用于一次性任务 → 不建 skill，写进迭代日志即可；
 - 与现有 skill 重叠 > 50% → 改现有 skill，不新建；
-- 全仓库 skill 总数 > 15 → 先走 skill-audit 淘汰，再考虑新增。
+- 全仓库 skill 总数 > 15 → 先走 ch-skill-audit 淘汰，再考虑新增。
 
 ## 交付自检
 

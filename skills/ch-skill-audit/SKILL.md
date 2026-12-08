@@ -1,9 +1,9 @@
 ---
-name: skill-audit
+name: ch-skill-audit
 description: 定期体检 skills/ 目录，淘汰没用的技能。
 ---
 
-# skill-audit：定期体检，淘汰跑输的 skill
+# ch-skill-audit：定期体检，淘汰跑输的 skill
 
 - **触发条件**：每月一次（或我说"跑一次 audit"）；新增 skill 后满一个月时
 - **输入**：`skills/` 全目录 + `evals/` 历史记录
