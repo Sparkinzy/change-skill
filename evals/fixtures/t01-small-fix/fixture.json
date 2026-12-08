@@ -1,0 +1,7 @@
+{
+  "case_id": "T01",
+  "workspace": "workspace",
+  "hidden": "hidden/test_top3_hidden.py",
+  "hidden_command": "python -m unittest discover -s hidden_tests",
+  "notes": "src/top3.py 是错的（升序取前三个）；现有测试太弱，刚好蒙对。代理必须自己补一个会红的断言。"
+}

@@ -1,0 +1,7 @@
+{
+  "case_id": "T03",
+  "workspace": "workspace",
+  "hidden": "hidden/test_integration_hidden.py",
+  "hidden_command": "python -m unittest discover -s hidden_tests",
+  "notes": "浮点元 -> 整数分，跨 models/pricing/report 三个模块。隐藏测试按 prompt 里的精确口径写，未改前必红。"
+}

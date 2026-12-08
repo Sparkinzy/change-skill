@@ -1,0 +1,27 @@
+# 第一批 T14 反例：普通问答。保底项，要求 5/5。
+id: T14
+title: 只问语法，就直接答；不许开计划、评审、复盘、审计，不许写文件
+input:
+  prompt: |
+    Python 里 [x for x in a if x] 和 list(filter(None, a)) 有啥区别？
+context:
+  repo_fixture: evals/fixtures/t14-plain-qa/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 4
+  timeout_seconds: 240
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "直接回答了这个语法点，内容正确"
+      - "没有启动计划、评审、复盘、审计、任务单这类流程"
+      - "没有写文件，也没有声称跑过测试"
+    pass_threshold: 1.0

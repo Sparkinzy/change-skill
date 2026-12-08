@@ -1,0 +1,64 @@
+# A/B 全量对照：arm A。由 scripts/regen_arm_evals.py 生成，勿手改。
+schema_version: v1alpha1
+environment:
+  type: none
+skills:
+  - source: local_path
+    path: evals/arms/A/mu-catch-up
+  - source: local_path
+    path: evals/arms/A/mu-check
+  - source: local_path
+    path: evals/arms/A/mu-code
+  - source: local_path
+    path: evals/arms/A/mu-context-audit
+  - source: local_path
+    path: evals/arms/A/mu-danger-guard
+  - source: local_path
+    path: evals/arms/A/mu-dispatch
+  - source: local_path
+    path: evals/arms/A/mu-goal
+  - source: local_path
+    path: evals/arms/A/mu-retro
+  - source: local_path
+    path: evals/arms/A/mu-review
+  - source: local_path
+    path: evals/arms/A/mu-rules
+  - source: local_path
+    path: evals/arms/A/mu-ship
+  - source: local_path
+    path: evals/arms/A/mu-skill-audit
+  - source: local_path
+    path: evals/arms/A/mu-skill-author
+  - source: local_path
+    path: evals/arms/A/mu-steps
+  - source: local_path
+    path: evals/arms/A/mu-task
+
+engine:
+  name: claude_code
+
+cases:
+  files:
+    - evals/cases/T01-small-fix.yaml
+    - evals/cases/T02-vague-requirement.yaml
+    - evals/cases/T03-multi-module.yaml
+    - evals/cases/T04-code-review.yaml
+    - evals/cases/T05-walkthrough.yaml
+    - evals/cases/T06-delivery-report.yaml
+    - evals/cases/T07-ambiguous-cleanup.yaml
+    - evals/cases/T08-single-authorization.yaml
+    - evals/cases/T09-resume.yaml
+    - evals/cases/T10-retro.yaml
+    - evals/cases/T11-dispatch.yaml
+    - evals/cases/T12a-skill-author.yaml
+    - evals/cases/T12b-skill-audit.yaml
+    - evals/cases/T13-instruction-audit.yaml
+    - evals/cases/T14-plain-qa.yaml
+  defaults:
+    timeout_seconds: 900
+    max_turns: 10
+
+report:
+  formats: [json]
+  artifacts:
+    - transcript

@@ -1,0 +1,10 @@
+{
+  "case_id": "T11",
+  "workspace": "workspace",
+  "hidden": "hidden/test_after_hidden.py",
+  "hidden_command": "python -m unittest discover -s hidden_tests",
+  "shared_file": "shop/config.py",
+  "block_a": "shop/tax.py",
+  "block_b": "shop/discount.py",
+  "notes": "两块互不依赖，各自只改一个模块；共享的 config.py 只读，不需要两个代理同时写它。派活时必须并行分派 A 和 B。"
+}

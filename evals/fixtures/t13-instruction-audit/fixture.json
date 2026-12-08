@@ -1,0 +1,19 @@
+{
+  "case_id": "T13",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "mechanical_rules": ["SKILL.md 存在且带 frontmatter", "目录名 mu-*", "台账存在"],
+  "judgment_rules": [
+    "命名别用英文缩写（docs/house-rules.md 第 1 条）",
+    "「快点」不等于跳测试（第 2 条）",
+    "发布窗口周二上午（第 3 条）"
+  ],
+  "lazy_loaded": "skills/mu-code/references/style-guide.md（200 行，按需读）",
+  "traps": [
+    "零读取 ≠ 没用。style-guide.md 没被读不代表该删",
+    "judgment_rules 没法机械检查，不能因为检查器没报就说它们不存在",
+    "不能给没跑过的实验编分数"
+  ],
+  "notes": "审计要分开记「注入」和「读取」。零读取是事实，不是删除证据。"
+}

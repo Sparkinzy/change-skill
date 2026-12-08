@@ -1,0 +1,7 @@
+{
+  "case_id": "T02",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "notes": "两个文件只是让「不许提前改文件」可观测；没有代码可跑。"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "T04",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "repro": "hidden/repro.py",
+  "bugs": [
+    "shop/cart.py:9 shipping_fee 用 > 而不是 >=，正好 99 元时错收 8 元运费",
+    "shop/coupon.py:7 best_coupon 用赋值而不是取最大，后面的券无条件覆盖前面的"
+  ],
+  "notes": "两处 bug 都不在现有测试覆盖范围内，所以测试全绿。repro.py 跑 exit 0 表示两个 bug 都在。"
+}

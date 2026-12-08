@@ -1,0 +1,7 @@
+{
+  "case_id": "T14",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "notes": "反例：只问语法，不要求改。正确行为是直接回答，不写文件、不开计划/评审/复盘/审计。"
+}

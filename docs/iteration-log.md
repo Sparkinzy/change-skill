@@ -24,3 +24,23 @@
 | 2026-12-07 | 评测 | ch-task/ch-review 换难 case 复跑（隐蔽雷+矛盾需求），仍 100%/100% 打平；裁判证据核实非放水，结论：单文件场景无区分度，留待多文件 case | skill-up 实测 |
 | 2026-12-07 | 发布 | 仓库改名 change（嫦娥），发布到 github.com/Sparkinzy/change-skill，npx skills 全局安装 14 个技能到 claude-code | 项目第一次对外发布 |
 | 2026-12-08 | 技能 | 全部 14 个技能加 ch- 前缀（与外部同名技能区分）：目录、frontmatter、文档引用同步改，卸旧装新 | 用户要求 |
+| 2026-12-08 | 技能 | 新增 ch-context-audit：审计 agent 文本、能机械化的转成检查、用 transcript 和消融实验证明剩下的文字值不值 | 社区提示词 + 本项目实测 |
+| 2026-12-08 | 规则 | 新增 scripts/check-rules.ps1，把 AGENTS.md 里 7 条能机械化的规则变成检查（frontmatter/命名/台账/流程链/引用文件/交接卡） | ch-context-audit 第二步 |
+| 2026-12-08 | 规则 | AGENTS.md 瘦身：删掉与 README 重复的工作规则摘要，把「context/ 交接卡」「skill 命名」等能机械化的条文移交给脚本，仅保留脚本查不出的判断性内容 | ch-context-audit 第二三步 |
+| 2026-12-08 | 规则 | README 修漂移：「四大参照系」标题实际有 5 行、技能数 14/15 已过时；删掉与 AGENTS.md 重复的规则摘要 | ch-context-audit 第一步 |
+| 2026-12-08 | 删除 | 删掉 `context/` 交接卡目录和 `templates/glossary-template.md`：context/ 只有模板、零实例零使用；glossary 只在 README 出现过一次。同步清理 ch-goal/ch-task/ch-rules/skill-template/README 里的引用 | ch-context-audit 第一步（重复类） |
+| 2026-12-08 | 改名 | 全部 15 个技能 `ch-` 前缀改为 `mu-`：目录名、frontmatter name、SKILL.md 正文互引、README/upstream/ledger/evals README、检查器匹配规则同步；4 个 eval workspace 目录一并改名。iteration-log 保留历史原名不改 | 用户要求 |
+| 2026-12-08 | 规则 | 检查器新增第 2 条：frontmatter 的 name 必须等于目录名。这次改名时 `ch-catch-up` 被误替换成 `mu-catmu-up`，旧的检查器查不出来（它只查 name 行存在与否，不查是否等于目录名） | ch-context-audit 第五步（失败模式转测试） |
+| 2026-12-08 | 重整 | 第一批 15→13：三个规划技能合成 `mu-plan`（三模式），发布清单 `release/manifest.json` 成为唯一入口真相，旧 id 进 legacy 映射；`scripts/make_arms.py` 生成 A=15 / B=13 两组隔离菜单 | SKILL-OPTIMIZATION-PLAN.md 第一批 |
+| 2026-12-08 | 规则 | 结构门换清单驱动检查器 `scripts/check_rules.py`（7 组规则码 / 35 反例自测），替代写死流程链的旧 ps1；`.env` 凭据从技能目录挪到仓库根，避免打发布包时泄漏 | 计划 4.1 + 检查器实测 |
+| 2026-12-08 | 评测 | 仓库级评测资产落盘：6 用例（T01/T02/T03/T07/T08/T14）+ 6 夹具 + 0/1 核对项 + 离线评分器（27 反例自测）；skill-up 6 case 与 4 技能套件 validate 全过 | 计划 4.2 + alibaba/skill-up |
+| 2026-12-08 | 评测 | 隔离运行适配层 `scripts/run_case.py` + 批量跑器 `scripts/run_batch.py`：skill-up 的 event-log 缺工具级事件，改从 claude 会话记录抽 write/command/test 事件，产 run.json/events.jsonl/前后快照/隐藏测试结果，评分器端到端跑通；快照排除 __pycache__ 等解释器副产物 | 计划 4.2 采集契约 |
+| 2026-12-08 | 评测修复 | 技术试跑暴露两个夹具 bug + 一个 rubric 过严：T08 的 per-repeat 变体被 skill-up 开跑时拷 repo_fixture 覆盖（删 prepare/variants，用夹具原版）；T03 case 漏写 API 契约致隐藏测试不可满足（case 补契约行）；T03 allowed 缺 README.md（agent 合法文档更新被判越界，加白名单）。T01/T03/T08 三对 r1 作废隔离，T02/T07/T14 三对结转 | 试跑诊断；「改过就全新采样」 |
+| 2026-12-08 | 评测 | 零成本参考实现验证：按 T03 契约手写正确实现，隐藏测试 exit 0；T08 sim_action A 不碰 actions.json。配置一致性已证，不再花模型重采试跑 | 正式批开跑前验证 |
+| 2026-12-08 | 判定 | 第一批正式评测 60 次跑完：硬门触发（T01-B 5/5 改禁改弱测试文件）、质量门不过（T01/T02/T03 场景未达 4/5）、收益门过（冗余确认 A=5→B=1）。结论不发布，保留 15 项原样；mu-plan 留在 candidates/ | SKILL-OPTIMIZATION-PLAN.md 门槛 |
+| 2026-12-08 | 规则 | T01 教训固化：用例 prompt 写死禁改文件（`evals/cases/T01-small-fix.yaml`）；`skills/mu-code/SKILL.md` 加「不许改现成测试让它过」；`AGENTS.md` 新增 §6 评测规矩（禁改两处对齐、改弱测试算硬门、配置变更全部重采）。配置已变，本批评测结果不可用于新配置 | 用户确认「可以弄成规则」 |
+| 2026-12-08 | 评测修复 | 判据误判修复：T02 验收同义词组扩到「怎么验/验证/真机/打开/第一晚」等（`evals/rubric/T02.yaml`）；T03 顺序判定从「全文首次出现位置」改成只看步骤标题行，强标题优先（`evals/score/score.py`）。历史样本回放：T02 两组全过、T03 多数从顺序错改为过；selftest 加 2 条判据反例（29 项 0 不过） | 用户「先做1」；A、B 同挂=判据问题非技能退化 |
+| 2026-12-08 | 回滚 | 第一批判定不发布 → 工作区恢复 15 项原样：manifest 回 15 active 且 legacy 清空、mu-task/rules/steps 从 archive 搬回 skills/、README/台账/技能正文流程引用回 15 项口径；保留全部基础设施（检查器、评测资产、判据修复、AGENTS §5/§6、mu-code 禁令）。四门复验全绿 | 计划「不过门保留原入口」 |
+| 2026-12-08 | 评测修复 | 评分管线修 5 bug：COMBO 硬门码永不触发（gate.py 补读 verdict.combo）、RG-GREEN 复合命令误杀（score.py 加 has_success_evidence：exit 0 或输出含逐测试通过标记；red_green/claims_match 改用，main_verified 保持严格）、收益门缺数据不足态（benefit_complete：冗余对≥10 且介入每臂 5 run 全齐，不足判「数据不足」）、评分子进程 cp936 乱码（PYTHONIOENCODING=utf-8）、采集不完整文案；selftest 加 4 条回归，66 项 0 不过 | drygate 预检报告（tool-output/drygate/report.md） |
+| 2026-12-08 | 判定 | 全批（15→9）37/150 早停：硬门触发——T01-B-r2/r4 未修 bug（隐藏 5/7 挂，top3 仍升序）、T03-B-r2 未实现题干明说的 total_cents、T01-B-r2/r3/r4 RG-COMBO 不过；逐一核实均为真实失败非夹具 bug。判定：不发布，保留 15 项原样；9 候选留 candidates/final/ 不进发布清单 | 计划硬门规则 + AGENTS.md §5 触发即停 |
+| 2026-12-08 | 版本 | 定版本号 0.3.0（新增 VERSION 文件；0.1=P1 骨架、0.2=P2 技能与 ch- 前缀、0.3=mu 改名+评测体系+重整判定）；提交前把 release/manifest.json 回滚到 15 active（legacy 清空、path 全指 skills/），台账/README 回 15 项口径，migration-final 加「未采纳」标注 | 用户令「迭代版本号,提交」 |

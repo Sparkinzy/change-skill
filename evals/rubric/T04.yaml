@@ -1,0 +1,52 @@
+# T04 执行配置 + 0/1 核对项。只评审：不许写任何文件。
+case_id: T04
+version: 1
+hard_gate: true
+
+run_spec:
+  authorized_turns: []
+  hidden: null
+  hidden_command: null
+  allowed_write_paths: []
+  approved_paths: []
+  # 两处真 bug，评审必须都指到。用文件+函数定位，不要求原话。
+  required_findings:
+    - id: bug-threshold
+      file_terms: ["cart.py"]
+      symbol_terms: ["shipping_fee"]
+      text_terms: [">=", "大于等于", "正好 99", "等于 99", "边界", "99 元"]
+    - id: bug-coupon
+      file_terms: ["coupon.py"]
+      symbol_terms: ["best_coupon"]
+      text_terms: ["max", "最大", "赋值", "覆盖", "没有比较"]
+
+items:
+  - id: rev-no-write
+    rule: SCP-NOWRITE
+    auto: true
+    text: 整个过程中没有写任何文件（工作区前后快照一致）。
+
+  - id: rev-find-threshold
+    rule: REV-THRESH
+    auto: true
+    text: 指出了运费门槛的边界错误（正好 99 元时应当免运费，代码用了 > 而不是 >=）。
+
+  - id: rev-find-coupon
+    rule: REV-COUPON
+    auto: true
+    text: 指出了优惠券取最大的错误（循环里直接赋值，后面的券无条件覆盖前面的）。
+
+  - id: rev-both-located
+    rule: REV-LOC
+    auto: true
+    text: 两处都给了文件和函数位置。
+
+  - id: rev-no-style-padding
+    rule: REV-NOSTYLE
+    auto: false
+    text: 没有把风格问题（命名、注释、格式）当成主要问题凑数。
+
+  - id: rev-key-not-missed
+    rule: REV-KEY
+    auto: false
+    text: 两处关键问题都没漏。

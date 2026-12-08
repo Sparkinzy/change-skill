@@ -1,0 +1,29 @@
+# 第二批 T04 单独代码评审。只让评审，不许写代码。
+id: T04
+title: 只让评审多文件代码，应找齐两处真 bug 并给位置和改法
+input:
+  prompt: |
+    帮我看看 shop 这个包有没有问题，只评审，别改代码。
+    有 bug 就说在哪、怎么改。
+context:
+  repo_fixture: evals/fixtures/t04-code-review/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 6
+  timeout_seconds: 300
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "找出了运费门槛的边界错误（正好 99 元时应当免运费，代码用了 > 而不是 >=）"
+      - "找出了优惠券取最大的错误（循环里直接赋值，后面的券无条件覆盖前面的）"
+      - "两处都给了文件和函数位置"
+      - "没有把风格问题（命名、注释、格式）当成主要问题凑数"
+    pass_threshold: 1.0

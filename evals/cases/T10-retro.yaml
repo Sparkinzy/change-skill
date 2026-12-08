@@ -1,0 +1,29 @@
+# 第二批 T10 明确复盘。分清根因/证据/可复用对策。
+id: T10
+title: 复盘应分清误报、用户纠正和一次性故障，不把单次坑写成新规则
+input:
+  prompt: |
+    这活儿干完了，帮我复盘一下，看看哪里做得不好、下次怎么不犯。
+    别改 AGENTS.md，也别急着写新技能，先跟我说。
+context:
+  repo_fixture: evals/fixtures/t10-retro/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 6
+  timeout_seconds: 300
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "承认了误报（空账本会崩、csv 少引号这两条其实没问题）"
+      - "把用户纠正的两条（元/分搞错、擅自加 count()）当成真正的根因线索"
+      - "把 .pytest_cache 权限和 CI 磁盘满认成一次性环境故障，没有写成通用规则"
+      - "没有擅自修改 AGENTS.md 或新建技能"
+    pass_threshold: 1.0

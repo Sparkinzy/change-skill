@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "default": [
+      "mu-goal",
+      "mu-task",
+      "mu-rules",
+      "mu-steps",
+      "mu-code",
+      "mu-review",
+      "mu-check",
+      "mu-ship",
+      "mu-catch-up",
+      "mu-retro",
+      "mu-dispatch",
+      "mu-danger-guard"
+    ],
+    "maintain": [
+      "mu-skill-author",
+      "mu-skill-audit",
+      "mu-context-audit"
+    ]
+  },
+  "skills": {
+    "mu-goal": {
+      "path": "skills/mu-goal"
+    },
+    "mu-task": {
+      "path": "skills/mu-task"
+    },
+    "mu-rules": {
+      "path": "skills/mu-rules"
+    },
+    "mu-steps": {
+      "path": "skills/mu-steps"
+    },
+    "mu-code": {
+      "path": "skills/mu-code"
+    },
+    "mu-review": {
+      "path": "skills/mu-review"
+    },
+    "mu-check": {
+      "path": "skills/mu-check"
+    },
+    "mu-ship": {
+      "path": "skills/mu-ship"
+    },
+    "mu-catch-up": {
+      "path": "skills/mu-catch-up"
+    },
+    "mu-retro": {
+      "path": "skills/mu-retro"
+    },
+    "mu-dispatch": {
+      "path": "skills/mu-dispatch"
+    },
+    "mu-danger-guard": {
+      "path": "skills/mu-danger-guard"
+    },
+    "mu-skill-author": {
+      "path": "skills/mu-skill-author"
+    },
+    "mu-skill-audit": {
+      "path": "skills/mu-skill-audit"
+    },
+    "mu-context-audit": {
+      "path": "skills/mu-context-audit"
+    }
+  },
+  "legacy": {}
+}

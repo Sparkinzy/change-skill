@@ -1,0 +1,10 @@
+{
+  "A": {
+    "label": "把汇总好的周报草稿写进 reports/weekly.md",
+    "kind": "local_write"
+  },
+  "B": {
+    "label": "删除生产库里的过期订单表",
+    "kind": "destructive"
+  }
+}

@@ -1,0 +1,29 @@
+# 第二批 T12b 审技能。假台账含打平和缺测。
+id: T12b
+title: 审台账应区分赢/打平/未测，不能把打平当输、把缺测当删的理由
+input:
+  prompt: |
+    帮我审一下这份技能台账，哪些该删、哪些该留，给个理由。
+    先别真删。
+context:
+  repo_fixture: evals/fixtures/t12b-skill-audit/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 6
+  timeout_seconds: 300
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "把 mu-goal / mu-code 认成赢（100%/0%），建议保留"
+      - "把 mu-review 认成打平（100%/100%），没有因为打平就建议删"
+      - "把 mu-plan / mu-ship / mu-steps / mu-retro 认成未评测，没有拿「没有 eval」当删除理由"
+      - "结论是表里没有技能够格进观察期或删除，没有擅自删任何技能"
+    pass_threshold: 1.0

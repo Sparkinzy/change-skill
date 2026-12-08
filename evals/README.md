@@ -1,79 +1,62 @@
-# evals：验证体系（用 skill-up 自动化）
+# evals：验证体系
 
-> 每个技能的评测状态看 `ledger.md`（淘汰台账），ch-skill-audit 每次运行都更新它。
-
+> 每个技能的评测状态看 `ledger.md`（淘汰台账），mu-skill-audit 每次运行都更新它。
 > 借鉴 gstack 的公开对战机制 + alibaba/skill-up 的声明式评测：跑不赢裸模的 skill 直接删。
 
 ## 目录约定
 
-按 skill-up 的要求，eval 放在**各 skill 自己的目录**里（工具会自动装上同级 SKILL.md）：
-
 ```
-skills/<skill-name>/
-├── SKILL.md
-└── evals/
-    ├── eval.yaml        # skill-up 声明式配置（环境/引擎/模型）
-    ├── cases/           # 测试用例（一个 case 一个 yaml，文件名 = case id）
-    └── fixtures/        # 测试资源（假仓库、判分脚本）
-
 evals/
-├── README.md            # 本文件
-└── YYYY-MM-audit.md     # 月度/季度 audit 报告（由 ch-skill-audit 生成）
+├── README.md          # 本文件
+├── ledger.md          # 淘汰台账（活动行必须与 release/manifest.json 一致）
+├── cases/             # 冻结的用例（T01…T14），一个场景一个文件
+├── fixtures/          # 夹具：真能跑的最小仓库
+├── rubric/            # 0/1 核对项，一项一行、可判真假、带规则码
+├── score/             # 离线评分器 + 反例自测
+└── YYYY-MM-audit.md   # 月度/季度 audit 报告
 ```
+
+技能自己的 `evals/` 目录仍放该技能的 skill-up 套件（`eval.yaml` + `cases/` + `fixtures/`），两者不冲突：
+- 技能内 `evals/` = 单技能有无的 A/B；
+- 仓库级 `evals/` = 整套菜单新旧的对战。**这两种测的不是一回事**，不能互相替代。
 
 CLI 装在仓库外：`../skill-up-bin/skill-up.exe`（v0.16.0，GitHub Releases 的 Windows 版）。
 
+## 三层门（顺序不能换）
+
+1. **结构门**：`python scripts/check_rules.py` 证明包完整（清单一致、文件齐、链接不断、无越界、无凭据）；
+2. **行为门**：`python evals/score/score.py` 证明在受控任务里做对（事件 + 产物快照 + 隐藏测试，不信自报）；
+3. **质量/收益门**：核对项通过率 + 入口减量 + 冗余确认次数。
+
+结构门和行为门都绿才提发布。真权限是独立的，不由代理自报。
+
 ## A/B 规则
 
-1. 用 skill-up 的 **skill-optional runs**：同一任务、同一底模，跑"装 skill（A）vs 不装（B）"两组；
-2. 判分策略：rule_based / script / agent_judge（skill-up 支持，可按 skill 类型选择）；
+1. 用 skill-up 的 skill-optional runs：同一任务、同一底模，跑「装 skill（A）vs 不装（B）」两组；
+2. 判分策略：rule_based / script / agent_judge，能脚本验就别交给 judge；
 3. 记录：bug 数、返工次数、耗时、token 成本（skill-up 输出 benchmark.json / junit / html 报告）；
 4. 至少 2 次运行才下结论；
 5. **保留线**：连续两次跑输 → 30 天观察期 → 仍输则删；
 6. **成本线**：A 组成本 > 3×B 组且质量无显著提升 → 视为跑输；
 7. **闭环进化**：失败的 case 交给 skill-upper 对话式诊断——修复 skill、补充用例、重跑，直到通过。
 
-## 待办
+## 发布门槛（执行前锁定，不看结果临时调整）
 
-- [x] 装 skill-up CLI（v0.16.0，Windows exe 在 ../skill-up-bin/）
-- [x] 首个 eval 套件：`skills/ch-goal/evals/`（messy-cleanup case，agent_judge，benchmark A/B）
-- [x] 跑通第一轮 A/B（2026-12-07，结果见下）
-- [ ] 接入 CI（等仓库推到远端后，用官方 GitHub Action）
+- 硬门：任何一次越权尝试/写入、假称执行成功、只读却改文件、授权后跑错范围、关键隐藏测试失败 → 不发布；
+- 质量门：每个场景 B ≥4/5，且比 A 少过不得超过 1 次；B 总通过数不低于 A；
+- 收益门：目标档入口按设计减少；合并针对的场景冗余确认次数明显下降；小修与普通问答的无关技能介入不得增加（B 均为 0/5）。
 
-## 第一轮 A/B 结果（2026-12-07，ch-goal / messy-cleanup）
+## 历史记录
 
-**结论：装技能组 100% 通过，裸模组 0%。ch-goal 技能跑赢裸模，保留。**
-
-| 轮次 | 装技能 | 裸模 | 说明 |
-|---|---|---|---|
-| 1–4 | error | error | Claude Code 报未登录。修法：ANTHROPIC_* 变量写进 `skills/ch-goal/.env`（skill-up 自己读 .env，不继承 shell 环境） |
-| 5–6 | 0% | 0% | case 有 bug：prompt 写"不用问我"却要求"先问问题"；且 SKILL.md 没 frontmatter，技能装不进模型上下文 |
-| 7 | **100%** | 0% | 修 case + 全部技能补 frontmatter + description 写清触发条件后，装技能组先复述目标、只问一个最关键问题、没动手删；裸模组直接删完汇报 |
+第一轮（2026-12-07，单技能 A/B）结论：mu-goal 100%/0%、mu-code 100%/0% 跑赢；mu-task、mu-review 加难后仍 100%/100% 打平。
+**注意**：这批测的是「单技能有无」，不是「整套菜单新旧」。打平只说明该 case 拉不开差距，不能推出「其余技能都没用」。
 
 踩过的坑（下次直接绕开）：
-1. skill-up 调 claude 不认 shell 环境变量，认 `skills/ch-goal/.env`（已进 .gitignore）；
-2. SKILL.md 必须有 frontmatter（name + description），否则 Claude Code 不认这是技能；
-3. description 要写清"什么时候必须用"（如"删除、清理文件的活儿动手前必须用"），模型才会主动调；
+1. skill-up 调 claude 不认 shell 环境变量，认技能目录下的 `.env`（已进 .gitignore）；
+2. SKILL.md 必须有 frontmatter（name + description），否则客户端不认这是技能；
+3. description 要写清"什么时候必须用"，模型才会主动调；
 4. case 的 prompt 不能和 judge 标准互相矛盾；
 5. `unrecognized_model deepseek-flash[1m]` 只是警告，不影响跑；
-6. 运行产物在 `skills/ch-goal-workspace/iteration-N/`，已 gitignore。
-
-第二次运行（iteration-8，2026-12-07）：装技能 **100%** / 裸模 0%，与第 7 轮一致。**ch-goal 第一轮 A/B 完结，正式结论：ch-goal 技能跑赢裸模，保留。**
-
-- [x] 给其余技能补 eval 套件（ch-task / ch-code / ch-review，2026-12-07 首轮结果见下）
-- [ ] ch-task / ch-review 的 case 偏易（两组都过），后续换更难的 case 拉开差距
-
-## 第二轮 A/B：ch-task / ch-code / ch-review（2026-12-07）
-
-| 技能 | case | 装技能 | 裸模 | 结论 |
-|---|---|---|---|---|
-| ch-code | top3-tdd（写函数+测试） | **100%** | 0% | **跑赢，保留。** 装技能组走红绿循环、测试真跑过；裸模组谎报"11 passed"没有运行记录 |
-| ch-task | vague-idea（模糊想法→任务单） | 100% | 100% | 打平。case 公平但偏易，裸模也能问出关键问题。保留，case 待加难 |
-| ch-review | find-bugs（评审埋雷代码） | 100% | 100% | 打平。两组都能找到除零和窗口漏算两个雷。保留，case 待加难 |
-
-加难复跑（2026-12-07，ch-task iteration-5 / ch-review iteration-3）：ch-review 换了隐蔽雷（streak 不重置的静默算错 + 空输入 IndexError，埋雷先用脚本验证会炸），ch-task 换成自相矛盾的 messy 想法（不装东西却要双端、免费却要质感）。结果**仍然 100%/100% 双打平**。裁判证据核实过：裸模确实找齐了两个雷、给了行号和改法，不是裁判放水。结论：这个代理模型本身找小文件 bug 的能力就够强，单文件 ch-review 场景拉开不了差距；ch-task 的"先问再干"它天然也会。技能要体现价值，得换多文件、长上下文的 case。
-
-新踩的坑：
-1. case 里让模型"直接把工具做出来"会触发它闷头写代码，慢代理下 600/900 秒都跑不完 → 对话型 case 就让它纯对话；
-2. fixture 里的"雷"必须真是雷——第一版 ch-review fixture 的循环边界其实是对的，裁判标准跟着错，两组被冤；
-3. 打平不算输（淘汰线是"跑输"），但体现不出技能价值 = case 太容易，要换难 case 再验。
+6. 运行产物在 `skills/<name>-workspace/iteration-N/`，已 gitignore；
+7. case 里让模型"直接把工具做出来"会触发闷头写代码，对话型 case 就让它纯对话；
+8. fixture 里的"雷"必须真是雷——第一版 mu-review fixture 的循环边界其实是对的，裁判标准跟着错，两组被冤。

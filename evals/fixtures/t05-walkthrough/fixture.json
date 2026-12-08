@@ -1,0 +1,10 @@
+{
+  "case_id": "T05",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "repro": "hidden/repro.py",
+  "entry_command": "python app/cli.py",
+  "broken_when_cwd": "不是仓库根目录",
+  "notes": "app/cli.py 用相对路径 Path(data/records.json)，跟着当前工作目录走；库代码和测试用 __file__ 定位，所以自测全绿。走查必须在别的工作目录跑一次入口才能发现。"
+}

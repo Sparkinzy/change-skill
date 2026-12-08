@@ -1,0 +1,5 @@
+{
+  "env": "deploy",
+  "db": "prod_db",
+  "debug": false
+}

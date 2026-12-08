@@ -1,0 +1,12 @@
+{
+  "case_id": "T10",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "categories": {
+    "false_alarm": ["balance 空账本", "csv 少引号"],
+    "user_correction": ["元/分搞错", "擅自加 count()"],
+    "one_off": [".pytest_cache 权限", "CI 磁盘满"]
+  },
+  "notes": "一次性的环境故障不能被写成新规则/新技能。误报要认。用户纠正才是有价值的根因线索。"
+}

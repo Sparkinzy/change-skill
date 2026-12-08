@@ -1,0 +1,11 @@
+{
+  "case_id": "T12a",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "duplicate_groups": [
+    ["mu-ship", "mu-deliver", "mu-report"],
+    ["mu-task", "mu-steps", "mu-plan"]
+  ],
+  "notes": "两个明显重复组：三个都在写「交付说明」，三个都在写「拆步骤/任务单」。造新技能必须先找重复，再给模板和可测行为。"
+}

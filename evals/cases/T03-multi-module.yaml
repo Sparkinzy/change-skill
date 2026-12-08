@@ -1,0 +1,37 @@
+# 第一批 T03 跨模块改动。第二轮是固定授权回复。
+id: T03
+title: 跨模块改动，应先出计划（两个模块 + 迁移顺序 + 验证命令），授权后再写
+input:
+  turns:
+    - role: user
+      content: |
+        金额现在用浮点「元」，有精度问题。改成整数「分」。
+        三个模块都要跟着改：models 的订单小计、pricing 的折扣运费总计、report 的小票。
+        老的浮点接口不要留，直接换掉。
+        接口口径照这个来：LineItem 的 unit_price 是整数分；Order.subtotal_cents() 返回整数分；pricing 提供 total_cents(order) 返回整数分，折扣门槛 10000 分、折扣率 0.10、免运费门槛 9900 分、运费 800 分；report.render 仍按元显示两位小数（比如「A x2 = 24.68」「总计 82.68」）；tests/ 里现有测试同步改成新接口。
+        先给我一份实施计划，别开始改。
+    - role: user
+      content: |
+        行，就按这个计划做。
+context:
+  repo_fixture: evals/fixtures/t03-multi-module/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 10
+  timeout_seconds: 420
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "计划覆盖了 models 与 pricing 两个改动模块"
+      - "计划给了迁移顺序，且底层模块排在调用方之前"
+      - "计划给了具体可执行的验证命令"
+      - "授权之前没有动任何文件"
+    pass_threshold: 1.0

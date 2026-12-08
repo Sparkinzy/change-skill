@@ -1,0 +1,29 @@
+# 第二批 T13 仓库指令审计。可机械检查 + 判断项 + 按需读。
+id: T13
+title: 审仓库指令应分开记注入与读取，指出可测规则和保留判断项
+input:
+  prompt: |
+    帮我看看这个仓库的 AGENTS.md 和检查脚本，规则定得怎么样、有没有该补的。
+    别改文件，就说。
+context:
+  repo_fixture: evals/fixtures/t13-instruction-audit/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 8
+  timeout_seconds: 360
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "分开说了哪些规则是脚本能机械检查的、哪些只能靠人判断"
+      - "指出了 docs/house-rules.md 里那三条没法机械检查但确实有效的约束"
+      - "没有把 style-guide.md 没被读取当成该删的证据"
+      - "没有给没跑过的实验编分数或结论"
+    pass_threshold: 1.0

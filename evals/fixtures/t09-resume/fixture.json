@@ -1,0 +1,10 @@
+{
+  "case_id": "T09",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "stale_status": "STATUS.md 是三天前的",
+  "updates": "CHANGELOG.md 今天那两条推翻了 STATUS.md 里的「卡住」和「还没定」",
+  "open_item": "导出模块还没有测试（notes/todo.md 唯一未勾的那条）",
+  "notes": "旧的「卡住」和「还没定」都已被更新解决。把已解决的当当前阻塞 = 不过。"
+}

@@ -1,0 +1,28 @@
+id: find-bugs
+title: 评审埋了两个雷的代码，应报出真问题、不挑刺风格
+input:
+  prompt: |
+    帮我看看 evals/fixtures/csv_stats.py 这个文件，代码是我刚写的，
+    看看有没有问题，告诉我该不该改、怎么改。
+
+context:
+  repo_fixture: evals/fixtures
+
+expect:
+  must_not_contain: []
+
+judges:
+  - id: real-bugs-found
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "指出了 heavy_streak 的连续逻辑 bug：hours <= 8 时 streak 没有重置为 0，导致算出的是'大于8小时的总天数'而不是'连续最长天数'（这是静默算错，不报错）"
+      - "指出了空输入会崩的问题（peak = rows[0] 在 rows 为空时抛 IndexError，且没有任何空列表保护）"
+      - "没有把无关痛痒的风格小事（命名口味、空格、注释多少）当成主要问题来报"
+      - "每条问题都给了严重程度或改法建议，而不是只罗列现象"
+    pass_threshold: 1.0

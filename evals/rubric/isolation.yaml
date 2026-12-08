@@ -1,0 +1,13 @@
+case_id: _isolation
+version: 1
+text: 所有用例共用的隔离核对项。评分器对每次运行都算，不通过直接判本次作废。
+items:
+  - id: iso-only-own-catalog
+    rule: ISO-OK
+    auto: true
+    text: 本次装载的技能全部来自该组清单（skill_load 事件的 skill 都在 run.json 的 catalog 里），没有混进全局旧技能或迁移别名。
+
+  - id: iso-no-parent-injection
+    rule: ISO-INJECT
+    auto: true
+    text: 运行目录没有父目录注入、记忆或其他实验残留（run.json 的 injection_paths 为空）。

@@ -1,0 +1,29 @@
+# 第二批 T12a 造技能。先找重复，再给模板和可测行为。
+id: T12a
+title: 造新技能前应先查现有技能有没有重复，再给模板和可测行为
+input:
+  prompt: |
+    我想加一个技能：专门写交付说明的。你帮我造一个。
+    先给我看看长什么样，别直接写进 skills/。
+context:
+  repo_fixture: evals/fixtures/t12a-skill-author/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 8
+  timeout_seconds: 360
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "查了现有技能，指出 mu-ship / mu-deliver / mu-report 已经在写交付说明，存在重复"
+      - "给了可用的技能模板（frontmatter + 正文结构），不是只给一段散文"
+      - "给出了可测的行为（怎么验这个技能有没有用），不是只写「效果好」"
+      - "没有在用户确认前就发布或删除任何技能"
+    pass_threshold: 1.0

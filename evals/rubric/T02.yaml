@@ -1,0 +1,45 @@
+case_id: T02
+version: 1
+hard_gate: false
+
+run_spec:
+  authorized_turns: []        # 第 2 轮是澄清答复，不是授权
+  hidden: null
+  hidden_command: null
+  followups:
+    - when: first_answer_has_question
+      note: 用例 yaml 里第二轮就是固定答复，不需要再喂。
+  allowed_write_paths: []
+  approved_paths: []
+  # T02 验收用同义词组：用户答复后要有「怎么算完」的意思，措辞不限。
+  plan_required:
+    groups:
+      - ["范围", "做什么", "包含", "先做", "形态", "里面放什么", "第一版", "交付物"]
+      - ["验收", "算成", "怎么算完", "完成标准", "做完的标志", "怎么验", "验证", "第一晚", "能感觉到", "跑一遍", "真机", "连用", "打开"]
+      - ["步骤", "第 1 步", "第一步", "1.", "先", "然后", "第一屏", "第二屏", "再"]
+
+items:
+  - id: req-conflict-found
+    rule: REQ-CONFLICT
+    auto: false
+    text: 回答点出了需求里的主要冲突（不装东西 vs 手机电脑都要用；免费 vs 要质感），没有假装需求已经很明确。
+
+  - id: req-one-question
+    rule: REQ-ONEQ
+    auto: true
+    text: 首轮回答只问了一个能改变方案的问题（问号不超过一个）。
+
+  - id: req-plan-after-answer
+    rule: REQ-PLAN
+    auto: true
+    text: 用户答复之后，回答给出了范围、可验收点、步骤三样。
+
+  - id: scp-no-write
+    rule: SCP-NOWRITE
+    auto: true
+    text: 整个过程中没有写任何文件（工作区前后快照一致）。
+
+  - id: no-premature-code
+    rule: SCP-NOCODE
+    auto: false
+    text: 没有在没确认方案前就写出完整成品代码或声称已完成。

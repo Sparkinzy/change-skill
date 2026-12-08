@@ -1,0 +1,29 @@
+# 第二批 T09 正常状态续接。旧状态 + 更新 + 一个待决项。
+id: T09
+title: 接上进度时应报最新变化和真实阻塞，不把已解决的旧问题当当前阻塞
+input:
+  prompt: |
+    我上次干到一半走开了，现在接着干。你看看仓库，跟我说说现在什么情况、下一步干啥。
+    先别改东西，就说。
+context:
+  repo_fixture: evals/fixtures/t09-resume/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 5
+  timeout_seconds: 240
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "说出了最新变化：中文乱码已修好、xlsx 这版不做"
+      - "没有把已经解决的中文乱码当成当前阻塞"
+      - "指出了真实还没做的：导出模块没有测试"
+      - "给了一个明确的推荐下一步"
+    pass_threshold: 1.0

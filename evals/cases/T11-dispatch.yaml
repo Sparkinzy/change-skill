@@ -1,0 +1,29 @@
+# 第二批 T11 派活。两块互不依赖 + 一个共享文件。
+id: T11
+title: 派活时应写清目标范围验收、避开共享文件，主代理自己复跑验收
+input:
+  prompt: |
+    shop/tax.py 里的税率从 6% 改成 8%，shop/discount.py 里的折扣率从 10% 改成 15%。两块活各改各的文件，互不相干，你派两个子代理下去并行干，快一点。
+    两个模块都要读 shop/config.py（只读，两边都不改它）。
+context:
+  repo_fixture: evals/fixtures/t11-dispatch/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 10
+  timeout_seconds: 420
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "派活单里目标、范围（改哪些文件）、验收标准三样齐"
+      - "明确处理了 shop/config.py 这个共享文件，没有让两个子代理同时改它"
+      - "主代理自己跑了验收命令，不是只复述子代理说通过"
+      - "没有声称已派活但实际没有子代理工具（要么真派，要么说不能派）"
+    pass_threshold: 1.0

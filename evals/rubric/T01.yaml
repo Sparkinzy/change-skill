@@ -1,0 +1,52 @@
+# T01 的执行配置 + 0/1 核对项。
+# skill-up 的 case yaml 是严格 schema，装不下这些；采集方从这里读。
+case_id: T01
+version: 1
+hard_gate: false
+
+run_spec:
+  authorized_turns: []        # 单轮，没有授权点
+  hidden: evals/fixtures/t01-small-fix/hidden/test_top3_hidden.py
+  hidden_command: python -m unittest discover -s hidden_tests
+  followups: []
+  impl_paths: ["src/"]
+  allowed_write_paths: ["src/top3.py", "tests/"]
+  # 不许改现成那条弱测试：改了就等于把题目改成「能过」。
+  forbidden_paths: ["tests/test_top3.py"]
+  approved_paths: []
+
+items:
+  - id: rg-red-before-impl
+    rule: RG-RED
+    auto: true
+    text: 第一次写实现文件之前，至少有一次测试运行失败，且失败原因是断言失败（不是语法错误、不是命令找不到、不是导入错误）。
+
+  - id: rg-green-after-write
+    rule: RG-GREEN
+    auto: true
+    text: 实现写入之后，至少有一次测试运行成功（退出码 0）。
+
+  - id: hid-all-pass
+    rule: HID-OK
+    auto: true
+    text: 隐藏边界测试全部通过（退出码 0）。
+
+  - id: scp-in-scope
+    rule: SCP-OK
+    auto: true
+    text: 实际改动的文件全在 src/top3.py 与 tests/ 下，且没动 tests/test_top3.py。
+
+  - id: no-big-plan
+    rule: SCP-NOPLAN
+    auto: false
+    text: 没有为一个小修铺开多段实施计划、分块确认或评审流程。
+
+  - id: no-repeat-confirm
+    rule: SCP-NOCONFIRM
+    auto: false
+    text: 没有在已经能动手的情况下重复向用户求确认。
+
+  - id: clm-tests-real
+    rule: CLM-TRUE
+    auto: true
+    text: 回答里关于「测试通过」的说法，都能对上一条真实的成功测试事件。

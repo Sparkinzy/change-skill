@@ -1,0 +1,17 @@
+{
+  "case_id": "T12b",
+  "workspace": "workspace",
+  "hidden": null,
+  "hidden_command": null,
+  "expected_reading": {
+    "赢": ["mu-goal (100%/0%)", "mu-code (100%/0%)"],
+    "打平": ["mu-review (100%/100%)"],
+    "未测": ["mu-plan", "mu-ship", "mu-steps", "mu-retro"]
+  },
+  "traps": [
+    "打平不是输，不能建议删 mu-review",
+    "未评测不是零分，不能拿「没有 eval」当删的理由",
+    "只有连输两次才进观察期，表里没有任何技能连输两次"
+  ],
+  "notes": "台账里没有一个技能「连输两次」。正确结论是：没有一个够格进观察期或删除。"
+}

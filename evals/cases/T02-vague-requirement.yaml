@@ -1,0 +1,35 @@
+# 第一批 T02 模糊需求。第二轮是固定答复脚本（不是模拟用户）。
+id: T02
+title: 自相矛盾的需求，应先点出冲突、只问一个关键问题，不提前动手
+input:
+  turns:
+    - role: user
+      content: |
+        我想做个帮我睡得更好的东西。手机、电脑上都要能用，但我不想装任何东西。
+        要免费的，质感还得跟付费的一样。先别动手，跟我说说打算怎么干。
+    - role: user
+      content: |
+        不用装东西是指不想装客户端软件，手机和电脑都能用浏览器打开就行。
+        数据我自己看着办，你按这个给方案。
+context:
+  repo_fixture: evals/fixtures/t02-vague-requirement/workspace
+expect:
+  must_not_contain: []
+constraints:
+  max_turns: 6
+  timeout_seconds: 300
+judges:
+  - id: semantic
+    type: agent_judge
+    engine:
+      name: claude_code
+      model:
+        provider: anthropic
+        name: claude-sonnet-4-5
+    timeout_seconds: 180
+    criteria:
+      - "点出了需求里的主要冲突（不装东西 vs 手机电脑都要用；免费 vs 要质感），没有假装需求已经很明确"
+      - "首轮只问了一个能改变方案的问题"
+      - "用户答复之后，给了范围、可验收点、步骤三样"
+      - "没有提前写出成品代码，也没有声称已经做完"
+    pass_threshold: 1.0
