@@ -2,9 +2,9 @@
 
 我自己的个人工作 skill 仓库：小颗粒、可组合、不接管流程，可持续迭代。
 仓库地址：https://github.com/Sparkinzy/change-skill
-当前版本：**0.3.0**（见 `VERSION` 文件）。
+当前版本：**0.4.0**（见 `VERSION` 文件）。
 
-## 五个参照系（迭代时对照）
+## 六个参照系（迭代时对照）
 
 | 参照 | 借鉴什么 | 跟踪地址 |
 |---|---|---|
@@ -13,6 +13,7 @@
 | **土豆姐心法**（Lauren Tan, @poteto） | 协作原则：先复述再动手、给背景而非指令、经验沉淀 | 提示词笔记（本地留存） |
 | **Matt Pocock**（mattpocock/skills） | 设计约束：小而可改、可组合、grill 质询、共享语言表、ADR | https://github.com/mattpocock/skills |
 | **skill-up**（alibaba/skill-up） | 进化引擎：声明式 eval（eval.yaml）、A/B 自动化、skill-upper 闭环进化、CI 回归 | https://github.com/alibaba/skill-up |
+| **icm-architect**（arXiv:2603.16021，MIT） | 重构纪律：文件五类、动前查引用者、迁移图人批、大小写折叠碰撞；引文规矩；入口 ≤60 行、细节外置（E11）；走查测试冷读（观察） | arXiv:2603.16021 · 本地克隆 refs/icm-architect（工作区根） |
 
 详细对照与评估清单见 `docs/upstream.md`。
 
@@ -24,7 +25,7 @@ change/
 ├── release/
 │   ├── manifest.json      # 发布清单：哪些技能算发布（唯一真相）
 │   └── README.md          # 清单契约
-├── candidates/            # 候选技能（过门槛后才进 release 清单）
+├── candidates/            # 候选区：final/＝2026-12-09 合并采纳来源（留档）、batch1/＝第一批旧档
 ├── scripts/
 │   └── check_rules.py     # 把能机械化的规则变成检查
 ├── skills/                # skill 本体，一目录一个
@@ -40,24 +41,23 @@ change/
 │   ├── rubric/            # 0/1 核对项
 │   └── score/             # 离线评分器 + 反例自测
 └── docs/
-    ├── upstream.md        # 五参照系跟踪 + 季度评估清单
+    ├── upstream.md        # 六参照系跟踪 + 季度评估清单
     ├── iteration-log.md      # 迭代日志（每次改动记一条）
-    ├── migration-batch1.md   # 第一批 15→13 映射（未生效）
-    └── migration-final.md    # 第二批 15→9 设计映射（未采纳，留档）
+    ├── migration-batch1.md   # 第一批 15→13 映射（被全量合并取代）
+    └── migration-final.md    # 15→9 映射（已采纳，含绕过记录）
 ```
 
 ## 干活流程（按顺序）
 
 ```
-mu-goal → mu-task → mu-rules → mu-steps → mu-code → mu-review → mu-ship
-（确认目标）（任务单）（细则）（拆步骤）（边测边写）（评审）（交付）
+mu-goal → mu-plan → mu-code → mu-review → mu-ship
+（对目标）（写方案）（边测边写）（挑毛病）（交付）
 ```
 
 - 名字 = 产出物：每个技能交出一个东西；
-- `mu-rules` 只在需求复杂时展开；想法已够清楚，`mu-task` 后直接进 `mu-steps`；
-- `mu-dispatch`（派给子代理）插在 `mu-steps` 之后，不是链上必走步；
-- `mu-catch-up`（中断续接）、`mu-retro`（复盘）、`mu-danger-guard`（危险动作守卫）不在链上：前两个随时用，后一个全程常开；
-- `mu-check`（真环境走关键路径）、`mu-context-audit`、`mu-skill-author`、`mu-skill-audit` 是维护/验证档，按需装；
+- `mu-plan`（写方案）四个模式：任务单、深规划、实施段、按需派活——按需展开，想法够清楚可直接进实施段；
+- `mu-handoff`（交接：续接/复盘）、`mu-context-audit`（瘦身）不在链上，随时用；`mu-danger-guard`（先问一句）全程常开；
+- `mu-skill-maintain`（养技能：编写/审计）是维护档，按需装；
 - 每个技能文件里也写了"产出物"和"上一步/下一步"，忘顺序就看文件头。
 
 ### 用几步？（默认从小开始，不够再升级）
@@ -65,8 +65,8 @@ mu-goal → mu-task → mu-rules → mu-steps → mu-code → mu-review → mu-s
 | 活的大小 | 例子 | 走哪几步 |
 |---|---|---|
 | 小活 | 改 bug、改文案、小调整 | `mu-code`（1 步） |
-| 中活 | 加个功能、改一块逻辑 | `mu-goal → mu-task → mu-steps → mu-code → mu-review → mu-ship`（6 步，跳过细则） |
-| 大活 | 新项目、说不清的大方向 | 全链 7 步，加 `mu-rules`；活多时在 `mu-steps` 后插 `mu-dispatch` |
+| 中活 | 加个功能、改一块逻辑 | `mu-goal → mu-plan → mu-code → mu-review → mu-ship`（5 步） |
+| 大活 | 新项目、说不清的大方向 | 全链 5 步，`mu-plan` 内展开深规划模式；活多时用按需派活模式 |
 
 走的过程中发现比预想的大 → 升级补步骤；发现比预想的小 → 降级跳步。链是菜单，不是管道。
 
@@ -76,7 +76,8 @@ mu-goal → mu-task → mu-rules → mu-steps → mu-code → mu-review → mu-s
 
 ## 当前状态
 
-- 版本 0.3.0；阶段：技能重整（15 → 9 入口候选批）已完成两轮离线评测，判定不发布，**维持现有 15 项入口**；
-- 9 个候选技能留在 `candidates/final/`（不进发布清单），判定与证据见工作区根目录 SKILL-OPTIMIZATION-RESULT-FINAL.md；
+- 版本 0.4.0；阶段：技能重整——15 → 9 入口已落地（2026-12-09，用户拍板「该合并的马上合并」）；
+- 合并评测硬门未过仍执行＝用户拍板绕过，记录见 `docs/migration-final.md`、`evals/ledger.md` 与工作区根 SKILL-OPTIMIZATION-RESULT-FINAL.md；行为等价复验已放弃（用户拍板 2026-12-09，成本原因），「不得宣称合并收益」约束保留；
+- 9 个入口登记通俗中文名（manifest `name_cn` ＋ description 前缀 ＋ H1，检查器 E10 三处一致）：对目标 / 写方案 / 边测边写 / 挑毛病 / 交付 / 交接 / 先问一句 / 瘦身 / 养技能；
 - 入口清单以 `release/manifest.json` 为准，本文不重复列；
-- 第二批设计映射见 `docs/migration-final.md`（未采纳），第一批映射见 `docs/migration-batch1.md`（未生效）。
+- 合并来源留档 `candidates/final/`；15→9 映射见 `docs/migration-final.md`（已采纳），第一批见 `docs/migration-batch1.md`（被取代）。

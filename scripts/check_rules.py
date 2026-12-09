@@ -23,11 +23,14 @@ RULES = {
     'E07': '文档里写到的仓库内路径必须存在',
     'E08': '旧 id 只许出现在迁移表和历史日志（README / 台账活动行 / 迁移表）',
     'E09': '发布路径合法：在仓库内、不是 -workspace、不是 references',
+    'E10': '通俗中文名一致：manifest name_cn ↔ description 前缀 ↔ 首个 H1',
+    'E11': '入口行数上限：SKILL.md ≤60 行——入口只路由，细节外置 references/ 按需读（icm 不变量 #2）',
 }
 
 LEGACY_HISTORY = ('旧', '历史', '合并', '迁移', 'legacy')
 LEGACY_ACTIVE = ('活动', 'active', '默认')
 MIGRATION_DOC = 'docs/migration-final.md'
+LINE_CAP = 60  # icm 不变量 #2：入口文件 ~60 行以内，只路由不装内容
 
 LINK = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
 ROW_ID = re.compile(r'^mu-[a-z0-9-]+$')
@@ -72,7 +75,7 @@ def is_within(p, root):
 
 
 def read_text(p):
-    return Path(p).read_text(encoding='utf-8', errors='replace')
+    return Path(p).read_text(encoding='utf-8-sig', errors='replace')
 
 
 def _no_dup(pairs):
@@ -373,7 +376,14 @@ def check_refs(m, root):
             text = read_text(f)
         except OSError:
             continue
+        in_fence = False
         for i, ln in enumerate(text.splitlines(), 1):
+            stripped = ln.lstrip()
+            if stripped.startswith('```'):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
             for target in LINK.findall(ln):
                 t = target.strip().strip('<>').strip()
                 if not t or '://' in t or t.startswith('#') or t.startswith('mailto:'):
@@ -646,12 +656,70 @@ def check_docs(root):
     return out
 
 
+def check_names(m, root):
+    '''E10：通俗中文名三处一致——manifest name_cn、description 前缀、首个 H1。'''
+    out = []
+    skills = m.get('skills') or {}
+    for sid in sorted(skills):
+        spec = skills[sid] or {}
+        cn = str(spec.get('name_cn') or '').strip()
+        if not cn:
+            out.append(V('E10', 'release/manifest.json', 0, '%s 缺 name_cn（通俗中文名）' % sid))
+            continue
+        md = root / (spec.get('path') or '') / 'SKILL.md'
+        if not md.exists():
+            continue  # 缺失由 E02 拦
+        text = read_text(md)
+        desc = ''
+        desc_ln = 0
+        h1 = ''
+        h1_ln = 0
+        for i, ln in enumerate(text.splitlines(), 1):
+            if not desc_ln and ln.startswith('description:'):
+                desc = ln[len('description:'):].strip()
+                desc_ln = i
+            if not h1_ln and ln.startswith('# ') and not ln.startswith('## '):
+                h1 = ln
+                h1_ln = i
+            if desc_ln and h1_ln:
+                break
+        if not desc.startswith(cn + '——'):
+            out.append(V('E10', relpath(root, md), desc_ln, 'description 未以「%s——」开头' % cn))
+        if h1 != '# %s：%s' % (sid, cn):
+            out.append(V('E10', relpath(root, md), h1_ln, 'H1 应为「# %s：%s」，实际「%s」' % (sid, cn, h1 or '（无 H1）')))
+    return out
+
+
+def check_entry_size(m, root):
+    '''E11：入口行数上限。SKILL.md 只放路由和判断，细节外置 references/ 按需读。'''
+    out = []
+    skills = m.get('skills') if isinstance(m.get('skills'), dict) else {}
+    for sid in sorted(skills):
+        spec = skills[sid]
+        path = spec.get('path') if isinstance(spec, dict) else None
+        if not path:
+            continue
+        f = root / path / 'SKILL.md'
+        if not f.is_file():
+            continue  # 缺失由 E02 拦
+        try:
+            n = len(read_text(f).splitlines())
+        except OSError:
+            continue
+        if n > LINE_CAP:
+            out.append(V('E11', relpath(root, f), n,
+                         '入口 %d 行，超过上限 %d 行：细节外置到 references/ 按需读，入口只留路由和判断' % (n, LINE_CAP)))
+    return out
+
+
 def run(root):
     m = load_manifest(root)
     rows = parse_ledger(root / 'evals' / 'ledger.md')
     out = []
     out += check_manifest(m, root)
     out += check_skills(m, root)
+    out += check_names(m, root)
+    out += check_entry_size(m, root)
     out += check_orphans(m, root)
     out += check_ledger(m, root, rows)
     out += check_refs(m, root)

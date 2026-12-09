@@ -2,7 +2,7 @@
 '''check_rules.py 的反例自测。一条命令跑完：python scripts/tests/test_check_rules.py
 
 每个坏样本单独一个临时夹具，跑完自动清理。
-合法样本 = 最终候选形态（9 active + 1 maintain + 6 legacy），exit 0；
+合法样本 = 最终候选形态（9 active + 1 maintain + 6 legacy + name_cn 一致），exit 0；
 坏样本 exit 1 且输出含对应规则码；manifest 坏了 exit 2。
 '''
 import json
@@ -24,6 +24,11 @@ LEGACY = {'mu-task': ('mu-plan', 'task'), 'mu-rules': ('mu-plan', 'rules'),
           'mu-steps': ('mu-plan', 'steps'), 'mu-dispatch': ('mu-plan', 'dispatch'),
           'mu-check': ('mu-ship', 'inspect'), 'mu-catch-up': ('mu-handoff', 'continue')}
 
+NAME_CN = {'mu-goal': '对目标', 'mu-plan': '写方案', 'mu-code': '边测边写',
+           'mu-review': '挑毛病', 'mu-ship': '交付', 'mu-handoff': '交接',
+           'mu-danger-guard': '先问一句', 'mu-context-audit': '瘦身',
+           'mu-skill-maintain': '养技能'}
+
 
 def mf(default=None, maintain=None, paths=None, legacy=None, extra=None):
     '''拼 manifest 文本。默认就是合法形态：default 8 + maintain 1 + legacy 9。'''
@@ -34,7 +39,7 @@ def mf(default=None, maintain=None, paths=None, legacy=None, extra=None):
     m = {
         'schema_version': 1,
         'profiles': {'default': list(default), 'maintain': list(maintain)},
-        'skills': {k: {'path': v} for k, v in paths.items()},
+        'skills': {k: {'path': v, 'name_cn': NAME_CN.get(k, '')} for k, v in paths.items()},
         'legacy': {k: {'to': v[0], 'mode': v[1]} for k, v in legacy.items()},
     }
     if extra:
@@ -43,8 +48,9 @@ def mf(default=None, maintain=None, paths=None, legacy=None, extra=None):
 
 
 def skill_md(name, body='正文没有链接，也没有旧 id。'):
-    return '---\nname: %s\ndescription: 测试技能，见到 %s 就用\n---\n\n# %s\n\n%s\n' % (
-        name, name, name, body)
+    cn = NAME_CN.get(name, name)
+    return '---\nname: %s\ndescription: %s——测试技能，见到 %s 就用\n---\n\n# %s：%s\n\n%s\n' % (
+        name, cn, name, name, cn, body)
 
 
 def ledger(rows):
@@ -216,6 +222,15 @@ def main():
         '# 测试仓库\n\n流程：mu-goal → mu-task → mu-code\n')}, 1, 'E05')
     case('chain_unknown_skill', {'README.md': (
         '# 测试仓库\n\n流程：mu-goal → mu-nope\n')}, 1, 'E05')
+    case('fenced_link_ignored', {'%s/SKILL.md' % G: (
+        '---\nname: mu-goal\ndescription: 对目标——有描述\n---\n\n'
+        '# mu-goal：对目标\n\n```\n见 [细则](docs/nope.md)。\n```\n')}, 0, None)
+    case('fenced_legacy_ignored', {'%s/SKILL.md' % G: (
+        '---\nname: mu-goal\ndescription: 对目标——有描述\n---\n\n'
+        '# mu-goal：对目标\n\n```\nmu-task 已经废弃\n```\n')}, 0, None)
+    case('bom_skill_md', {'%s/SKILL.md' % G: (
+        '\ufeff---\nname: mu-goal\ndescription: 对目标——有描述\n---\n\n# mu-goal：对目标\n')}, 0, None)
+    case('bom_manifest', {'release/manifest.json': '\ufeff' + mf()}, 0, None)
 
     # E06 评测资产
     case('fixture_escape', {'%s/mu-goal/evals/cases/c1.yaml' % SK: (
@@ -257,6 +272,24 @@ def main():
         '%s/mu-goal-workspace/SKILL.md' % SK: skill_md('mu-goal'),
     }, 1, 'E09')
 
+    # E10 中文名三处一致
+    _m = json.loads(mf())
+    for _s in _m['skills']:
+        _m['skills'][_s].pop('name_cn', None)
+    case('e10_no_name_cn', {'release/manifest.json': json.dumps(_m, ensure_ascii=False)}, 1, 'E10')
+    case('e10_desc_mismatch', {'%s/SKILL.md' % G: (
+        '---\nname: mu-goal\ndescription: 没有中文名前缀\n---\n\n# mu-goal：对目标\n')}, 1, 'E10')
+    case('e10_h1_mismatch', {'%s/SKILL.md' % G: (
+        '---\nname: mu-goal\ndescription: 对目标——有描述\n---\n\n# mu-goal：确认目标\n')}, 1, 'E10')
+
+    # E11 入口行数上限（≤60 行；icm 不变量 #2：入口只路由，细节外置）
+    case('entry_over_cap', {'%s/SKILL.md' % G: (
+        '---\nname: mu-goal\ndescription: 对目标——有描述\n---\n\n'
+        '# mu-goal：对目标\n\n' + '\n'.join('- 填充行 %d' % i for i in range(60)) + '\n')}, 1, 'E11')
+
+    case('entry_at_cap', {'%s/SKILL.md' % G: (
+        '---\nname: mu-goal\ndescription: 对目标——有描述\n---\n\n'
+        '# mu-goal：对目标\n\n' + '\n'.join('- 填充行 %d' % i for i in range(53)) + '\n')}, 0, None)
     # exit 2：检查器自身失效
     case('manifest_not_json', {'release/manifest.json': '{ this is not json'}, 2, None)
     case('manifest_missing', {'release/manifest.json': None}, 2, None)

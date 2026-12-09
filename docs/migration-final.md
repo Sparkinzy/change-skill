@@ -1,8 +1,8 @@
 # 最终迁移：15 项合成 9 个入口
 
-> **状态：未采纳。**本映射是第二批重整的设计方案；评测后候选批未过质量门（判定见工作区根目录 SKILL-OPTIMIZATION-RESULT-FINAL.md），现有 15 项入口不变。本文留档。
+> **状态：已采纳（2026-12-09）。**用户拍板「该合并的马上合并」，本映射落地：入口 15 → 9（8 日常 ＋ 1 维护）。评测硬门未过（T01-B r2/r4 未修 bug＋RG-COMBO、T03-B r2 未实现 total_cents，证据见工作区根 SKILL-OPTIMIZATION-RESULT-FINAL.md），本次执行属用户拍板的绕过，记录同时在 evals/ledger.md 与 docs/iteration-log.md；按 AGENTS §5，行为等价复验前不得宣称合并收益；2026-12-09 用户拍板：放弃换强模型复验（成本过高），该约束长期保留。
 
-日期：2026-12-08。目标：日常链只留 8 个入口 + 1 个维护入口。合并只减入口，不减行为。
+日期：2026-12-08，2026-12-09 采纳。目标：日常链只留 8 个入口 + 1 个维护入口。合并只减入口，不减行为。
 
 ## 映射表
 
@@ -50,14 +50,14 @@
 
 ## 怎么回退
 
-回退目标：回到当前 `skills/` 下 15 项的状态。不用改任何 SKILL.md 正文——旧目录都还在。
+回退目标：回到 `skills/` 下 15 项的状态。旧内容都在 git 历史（7a99ce8）里，一步恢复：
 
-1. 改 `release/manifest.json`：
-   - `profiles.default` 换回 15 项：`mu-goal`、`mu-task`、`mu-rules`、`mu-steps`、`mu-code`、`mu-review`、`mu-check`、`mu-ship`、`mu-catch-up`、`mu-retro`、`mu-dispatch`、`mu-danger-guard`、`mu-context-audit`、`mu-skill-author`、`mu-skill-audit`；
-   - `profiles.maintain` 换回 3 项：`mu-skill-author`、`mu-skill-audit`、`mu-context-audit`；
-   - `skills` 段每条 `path` 改回 `skills/<id>`；
-   - `legacy` 清空成 `{}`；
+```
+git checkout 7a99ce8 -- skills/ release/ evals/ledger.md README.md VERSION
+```
+
+1. 恢复后跑 `python scripts/check_rules.py` 确认全过；
 2. `candidates/final/` 留着不动，它不参与加载；
-3. 跑 `python scripts/check_rules.py` 确认全过。
+3. 旧结构是 default 12 项（日常）＋ maintain 3 项（mu-skill-author、mu-skill-audit、mu-context-audit），legacy 为空——注意现行 E01 要求 default 与 maintain 不相交。
 
 回退是一步的：清单说什么算发布，别的都不算。

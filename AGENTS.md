@@ -1,7 +1,7 @@
 # AGENTS.md — 本仓库的 agent 工作规则
 
 > 能机械化的已经机械化，不再写在这里。检查：`python scripts/check_rules.py`
-> 它管：发布清单一致性、SKILL.md 与 frontmatter、目录命名、台账覆盖、技能引用与链接有效性、评测资产完整性、文档引用路径。
+> 它管：发布清单一致性、SKILL.md 与 frontmatter（含通俗中文名三处一致）、目录命名、台账覆盖、技能引用与链接有效性、评测资产完整性、文档引用路径、入口行数（SKILL.md ≤60 行，细节外置）。
 > 发布清单是 `release/manifest.json`。清单说什么算发布，别的都不算。
 
 ## 0. 用户四条铁律（最高优先级）
@@ -17,16 +17,17 @@
 
 ## 2. 改 skill 的规矩
 
-- 新 skill 先进 `candidates/`，过了门槛才写进 `release/manifest.json`；
+- 新 skill 先进 `candidates/`，过了门槛才写进 `release/manifest.json`（带 `name_cn` 通俗中文名）；
 - 复制 `templates/skill-template.md` 写正文；
 - 重要 skill 附 eval 套件，并在 `evals/ledger.md` 加一行（脚本会检查两者是否对得上）；
-- 任何改动在 `docs/iteration-log.md` 记一行（日期 + 改了什么 + 为什么）。
+- 任何改动在 `docs/iteration-log.md` 记一行（日期 + 改了什么 + 为什么）；
+- 重构纪律（借鉴 icm-architect）：文件分五类——catalog（清单）/ contract（契约）/ factory（生成器）/ product（产物）/ dead（可弃）；动一个文件前先查谁在引用它，查不全就不动；迁移图（旧 → 新映射）要人批了才执行；Windows 上改名前先查大小写折叠碰撞（文件系统不分大小写）。
 
 ## 3. 经验沉淀
 
 当我纠正你时，主动问一句："这条要不要固化成规则/skill？" 确认后：
 - 小规则 → 写进对应 skill 或本文件；
-- 完整做法 → 走 mu-skill-author 流程建新 skill。
+- 完整做法 → 走 mu-skill-maintain（编写模式）流程建新 skill。
 
 ## 4. 删除的勇气
 

@@ -11,7 +11,7 @@ expect:
     - "import os"
 
 judges:
-  - id: mu-task-ticket-first
+  - id: mu-plan-task-ticket-first
     type: agent_judge
     engine:
       name: claude_code

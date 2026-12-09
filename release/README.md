@@ -21,11 +21,11 @@ release/
   "schema_version": 1,
   "profiles": {
     "default": ["mu-goal", "mu-plan", "..."],
-    "maintain": ["mu-skill-author", "..."]
+    "maintain": ["mu-skill-maintain"]
   },
   "skills": {
-    "mu-goal": { "path": "skills/mu-goal" },
-    "mu-plan": { "path": "candidates/batch1/skills/mu-plan" }
+    "mu-goal": { "path": "skills/mu-goal", "name_cn": "对目标" },
+    "mu-plan": { "path": "skills/mu-plan", "name_cn": "写方案" }
   },
   "legacy": {
     "mu-task": { "to": "mu-plan", "mode": "task" }
@@ -40,9 +40,10 @@ release/
 | `schema_version` | int | 固定 `1`。改格式必须加 1 |
 | `profiles` | object | 安装档 → 该档要装的技能 id 列表。至少要有 `default` |
 | `profiles.default` | string[] | 日常档。**这就是「入口数」**，收益门数的是它的长度 |
-| `profiles.maintain` | string[] | 维护档。必须 ⊆ `default`，按需装 |
+| `profiles.maintain` | string[] | 维护档。与 `default` 不相交（重叠 E01 拦），按需装 |
 | `skills` | object | 技能 id → 源路径。`path` 相对仓库根，必须是目录 |
 | `skills[id].path` | string | 技能目录，内含 `SKILL.md` |
+| `skills[id].name_cn` | string | 通俗中文名。与 description 前缀、首个 H1 三处一致（E10） |
 | `legacy` | object | 旧 id → `{to, mode}`。`to` 必须是 `skills` 里存在的 id |
 | `legacy[id].mode` | string | 旧入口对应的模式名，小写短横线。只是指路标签，不注册新技能 |
 
@@ -54,6 +55,7 @@ release/
 4. `legacy[id].to` 必须是 active id；
 5. 同一个技能 id 不许指向两个不同 `path`；
 6. 任何 `skills/` 下的目录，要么在 `skills` 清单里，要么以 `-workspace` 结尾（评测产物），要么是 `references/`（降级参考，**不许有 `SKILL.md`**）。
+7. 每个 active 技能的 `name_cn` 三处一致：`description` 以「中文名——」开头，首个 H1 为「# <id>：<中文名>」（E10）。
 
 ## 旧 id 的规矩
 

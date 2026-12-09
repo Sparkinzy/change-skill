@@ -2,71 +2,31 @@
   "schema_version": 1,
   "profiles": {
     "default": [
-      "mu-goal",
-      "mu-task",
-      "mu-rules",
-      "mu-steps",
-      "mu-code",
-      "mu-review",
-      "mu-check",
-      "mu-ship",
-      "mu-catch-up",
-      "mu-retro",
-      "mu-dispatch",
-      "mu-danger-guard"
+      "mu-goal", "mu-plan", "mu-code", "mu-review", "mu-ship",
+      "mu-handoff", "mu-danger-guard", "mu-context-audit"
     ],
-    "maintain": [
-      "mu-skill-author",
-      "mu-skill-audit",
-      "mu-context-audit"
-    ]
+    "maintain": ["mu-skill-maintain"]
   },
   "skills": {
-    "mu-goal": {
-      "path": "skills/mu-goal"
-    },
-    "mu-task": {
-      "path": "skills/mu-task"
-    },
-    "mu-rules": {
-      "path": "skills/mu-rules"
-    },
-    "mu-steps": {
-      "path": "skills/mu-steps"
-    },
-    "mu-code": {
-      "path": "skills/mu-code"
-    },
-    "mu-review": {
-      "path": "skills/mu-review"
-    },
-    "mu-check": {
-      "path": "skills/mu-check"
-    },
-    "mu-ship": {
-      "path": "skills/mu-ship"
-    },
-    "mu-catch-up": {
-      "path": "skills/mu-catch-up"
-    },
-    "mu-retro": {
-      "path": "skills/mu-retro"
-    },
-    "mu-dispatch": {
-      "path": "skills/mu-dispatch"
-    },
-    "mu-danger-guard": {
-      "path": "skills/mu-danger-guard"
-    },
-    "mu-skill-author": {
-      "path": "skills/mu-skill-author"
-    },
-    "mu-skill-audit": {
-      "path": "skills/mu-skill-audit"
-    },
-    "mu-context-audit": {
-      "path": "skills/mu-context-audit"
-    }
+    "mu-goal": { "path": "skills/mu-goal", "name_cn": "对目标" },
+    "mu-plan": { "path": "skills/mu-plan", "name_cn": "写方案" },
+    "mu-code": { "path": "skills/mu-code", "name_cn": "边测边写" },
+    "mu-review": { "path": "skills/mu-review", "name_cn": "挑毛病" },
+    "mu-ship": { "path": "skills/mu-ship", "name_cn": "交付" },
+    "mu-handoff": { "path": "skills/mu-handoff", "name_cn": "交接" },
+    "mu-danger-guard": { "path": "skills/mu-danger-guard", "name_cn": "先问一句" },
+    "mu-context-audit": { "path": "skills/mu-context-audit", "name_cn": "瘦身" },
+    "mu-skill-maintain": { "path": "skills/mu-skill-maintain", "name_cn": "养技能" }
   },
-  "legacy": {}
+  "legacy": {
+    "mu-task": { "to": "mu-plan", "mode": "task" },
+    "mu-rules": { "to": "mu-plan", "mode": "rules" },
+    "mu-steps": { "to": "mu-plan", "mode": "steps" },
+    "mu-dispatch": { "to": "mu-plan", "mode": "dispatch" },
+    "mu-check": { "to": "mu-ship", "mode": "inspect" },
+    "mu-catch-up": { "to": "mu-handoff", "mode": "continue" },
+    "mu-retro": { "to": "mu-handoff", "mode": "retro" },
+    "mu-skill-author": { "to": "mu-skill-maintain", "mode": "author" },
+    "mu-skill-audit": { "to": "mu-skill-maintain", "mode": "audit" }
+  }
 }
