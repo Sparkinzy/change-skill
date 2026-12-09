@@ -13,7 +13,7 @@
 | **土豆姐心法**（Lauren Tan, @poteto） | 协作原则：先复述再动手、给背景而非指令、经验沉淀 | 提示词笔记（本地留存） |
 | **Matt Pocock**（mattpocock/skills） | 设计约束：小而可改、可组合、grill 质询、共享语言表、ADR | https://github.com/mattpocock/skills |
 | **skill-up**（alibaba/skill-up） | 进化引擎：声明式 eval（eval.yaml）、A/B 自动化、skill-upper 闭环进化、CI 回归 | https://github.com/alibaba/skill-up |
-| **icm-architect**（arXiv:2603.16021，MIT） | 重构纪律：文件五类、动前查引用者、迁移图人批、大小写折叠碰撞；引文规矩；入口 ≤60 行、细节外置（E11）；走查测试冷读（观察） | arXiv:2603.16021 · 本地克隆 refs/icm-architect（工作区根） |
+| **icm-architect**（arXiv:2603.16021，MIT） | 重构纪律：动文件前先查引用者、入口 ≤60 行细节外置、引文规矩 | arXiv:2603.16021 · 本地克隆 refs/icm-architect（工作区根） |
 
 详细对照与评估清单见 `docs/upstream.md`。
 
@@ -22,24 +22,26 @@
 ```
 change/
 ├── AGENTS.md              # agent 进入本仓库的工作规则
+├── VERSION                # 版本号（当前 0.4.0）
 ├── release/
 │   ├── manifest.json      # 发布清单：哪些技能算发布（唯一真相）
 │   └── README.md          # 清单契约
 ├── candidates/            # 候选区：final/＝2026-12-09 合并采纳来源（留档）、batch1/＝第一批旧档
 ├── scripts/
 │   └── check_rules.py     # 把能机械化的规则变成检查
-├── skills/                # skill 本体，一目录一个
+├── skills/                # 9 个技能本体，一目录一个；另有 4 个 mu-*-workspace 是 eval 残留目录，不算技能
 ├── templates/             # 写作模板
 │   ├── skill-template.md  # 新 skill 模板
 │   └── adr-template.md    # 决策记录模板
 ├── adr/                   # 架构/设计决策记录
 ├── evals/                 # 用例、夹具、评分项、评分器、台账
 │   ├── README.md
-│   ├── ledger.md
+│   ├── ledger.md          # 技能台账：每个技能一行，记评测状态
 │   ├── cases/             # 冻结的用例
 │   ├── fixtures/          # 夹具（真能跑的最小仓库）
 │   ├── rubric/            # 0/1 核对项
-│   └── score/             # 离线评分器 + 反例自测
+│   ├── score/             # 离线评分器 + 反例自测
+│   └── arms/              # 隔离运行的两组菜单（A/B）
 └── docs/
     ├── upstream.md        # 六参照系跟踪 + 季度评估清单
     ├── iteration-log.md      # 迭代日志（每次改动记一条）
@@ -72,12 +74,16 @@ mu-goal → mu-plan → mu-code → mu-review → mu-ship
 
 ## 工作规则
 
-见 [AGENTS.md](AGENTS.md)。可机械化的部分由 `scripts/check_rules.py` 检查，不在这里重复。
+见 [AGENTS.md](AGENTS.md)。可机械化的部分由检查器代管，不在这里重复。改完必跑：
+
+```powershell
+python scripts/check_rules.py
+```
+
+`ALL PASS` + `EXIT=0` 才算完。
 
 ## 当前状态
 
-- 版本 0.4.0；阶段：技能重整——15 → 9 入口已落地（2026-12-09，用户拍板「该合并的马上合并」）；
-- 合并评测硬门未过仍执行＝用户拍板绕过，记录见 `docs/migration-final.md`、`evals/ledger.md` 与工作区根 SKILL-OPTIMIZATION-RESULT-FINAL.md；行为等价复验已放弃（用户拍板 2026-12-09，成本原因），「不得宣称合并收益」约束保留；
-- 9 个入口登记通俗中文名（manifest `name_cn` ＋ description 前缀 ＋ H1，检查器 E10 三处一致）：对目标 / 写方案 / 边测边写 / 挑毛病 / 交付 / 交接 / 先问一句 / 瘦身 / 养技能；
-- 入口清单以 `release/manifest.json` 为准，本文不重复列；
-- 合并来源留档 `candidates/final/`；15→9 映射见 `docs/migration-final.md`（已采纳），第一批见 `docs/migration-batch1.md`（被取代）。
+- 版本 0.4.0；15 → 9 入口已落地（2026-12-09，用户拍板「该合并的马上合并」）。入口清单以 `release/manifest.json` 为准，本文不重复列。
+- 9 个入口都有通俗中文名，三处一致（manifest `name_cn` ＋ description 前缀 ＋ H1，检查器 E10）：对目标 / 写方案 / 边测边写 / 挑毛病 / 交付 / 交接 / 先问一句 / 瘦身 / 养技能。
+- 合并的评测硬门未过仍执行＝用户拍板绕过，行为等价复验已放弃（成本原因）；**合并收益未证实**，「不得宣称合并收益」的约束保留。证据与映射见 `docs/migration-final.md`、`evals/ledger.md`；合并来源留档 `candidates/final/`，第一批映射 `docs/migration-batch1.md` 已被取代。

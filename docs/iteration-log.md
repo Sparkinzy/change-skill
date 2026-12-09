@@ -49,3 +49,5 @@
 | 2026-12-09 | 吸收 | icm ≤60 行规则改适配落地（E11）：检查器新增入口行数检查（SKILL.md ≤60 行，无豁免）；mu-plan 81→43（四个模式细则外置 references/modes.md）、mu-context-audit 128→56（步骤细则外置 references/steps.md、消融实验外置 references/ab-experiment.md）；入口只留路由和判断，零丢失校验过（59+83 非空行全保留）；测试 52→54 passed，红绿验证成立；upstream §6 与 README 的「不借」改「适配借」 | 用户拍板「按照最近需要吸收的事儿」 |
 | 2026-12-09 | 验证 | 瘦身后回归（用户问「不需要跑回归验证技能修改时正向?」）：补字节级保真验证（tool-output/fidelity_check.py）——新文件与 candidates/final 快照逐行比对，仅差 E10 name_cn 两行且为 manifest 驱动精确替换，其余原文非空行零丢失，新增 4/10 行全部出自重构脚本，FIDELITY PASS；行为级复跑维持放弃决定，风险由静态证明覆盖。全部改动随本轮提交入库 | 用户问回归；静态保真替代 |
 | 2026-12-09 | 决定 | 用户放弃换强模型复验（成本过高）：15→9 合并以现有证据定格——结构门 ALL PASS、离线行为门 52 条反例红绿验证过；行为等价维持「未实证」，AGENTS §5「不得宣称合并收益」约束长期保留；README / ledger / migration-final 共 4 处「待复验」标记改为「已放弃」 | 用户原话「换强模型复验成本过高,我放弃」 |
+| 2026-12-09 | 插件 | 新增 dsh-mu-mode bundle（DSH 插件）：常驻提示段挂 mu 模式 9 入口链路；危险动作硬拦；复述门——先 mu_restate 声明目标/文件/验法/档位，用户点头后只准改清单内文件，子代理链式授权到根会话，越界硬拦 | 用户要求把流程固化成插件 |
+| 2026-12-09 | 文档 | README 校正：目录树补 `VERSION` / `evals/arms/`，`skills/` 注明 4 个 `mu-*-workspace` 是 eval 残留不算技能；补检查器运行命令；「当前状态」5 条压 3 条、细节链到 docs；icm 行裁到 3 个点。同时删掉 `archive/`（空）与 `tool-output/`（2 个未跟踪临时文件） | 用户「测试优化 readme 文档」并指定删两个目录 |
