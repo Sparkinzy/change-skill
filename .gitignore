@@ -8,3 +8,6 @@ tool-output/
 
 # A/B 实验的菜单实体目录，由 scripts/make_arms.py 生成
 evals/arms/
+
+# mu 模式留痕目录
+.mu/
